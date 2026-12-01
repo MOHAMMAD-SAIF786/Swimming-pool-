@@ -1,0 +1,305 @@
+@extends('layouts.app')
+
+<!-- Meta tags for SEO -->
+@section('title', 'Swimming Pool Construction & Water Treatment Solutions - Gaurav International')
+@section('meta_description', 'Leading manufacturer and supplier of swimming pool equipment, filtration plants, and water
+treatment solutions in India.')
+
+@section('content')
+
+<!-- 1. Hero Banner Section -->
+@if(isset($banners) && count($banners) > 0)
+<section class="relative bg-gray-900 text-white overflow-hidden min-h-[480px] flex items-center" x-data="{
+        activeSlide: 0,
+        total: {{ count($banners) }},
+        timer: null,
+        nextSlide() {
+            this.activeSlide = (this.activeSlide + 1) % this.total;
+            this.$nextTick(() => this.runSlide());
+        },
+        goToSlide(index) {
+            this.activeSlide = index;
+            this.$nextTick(() => this.runSlide());
+        },
+        runSlide() {
+            clearTimeout(this.timer);
+
+            const slides = this.$el.querySelectorAll('[data-banner-slide]');
+            slides.forEach((slide, idx) => {
+                const vid = slide.querySelector('video');
+                if (vid && idx !== this.activeSlide) {
+                    vid.pause();
+                    vid.currentTime = 0;
+                }
+            });
+
+            const currentSlide = slides[this.activeSlide];
+            const video = currentSlide ? currentSlide.querySelector('video') : null;
+
+            if (video) {
+                video.loop = (this.total === 1);
+                video.currentTime = 0;
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {});
+                }
+            } else if (this.total > 1) {
+                this.timer = setTimeout(() => this.nextSlide(), 5000);
+            }
+        }
+    }" x-init="runSlide()">
+
+    @foreach($banners as $index => $banner)
+    <div data-banner-slide class="absolute inset-0 w-full h-full transition-opacity duration-1000"
+        x-show="activeSlide === {{ $index }}" x-cloak>
+
+        @if(!empty($banner->image))
+        @if($banner->type === 'video')
+        <div class="absolute inset-0 overflow-hidden flex items-center justify-center bg-black">
+            <video src="{{ asset(ltrim($banner->image, '/')) }}" autoplay muted playsinline preload="auto"
+                @ended="if (total > 1 && activeSlide === {{ $index }}) nextSlide()"
+                class="w-full h-full object-cover opacity-55">
+            </video>
+        </div>
+        @else
+        <div class="absolute inset-0 bg-cover bg-center opacity-55"
+            style="background-image: url('{{ asset(ltrim($banner->image, '/')) }}');"></div>
+        @endif
+        @endif
+
+        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/75"></div>
+
+        <div class="relative container mx-auto px-6 py-24 md:py-32 text-center z-10">
+            @if(!empty($banner->subtitle))
+            <span
+                class="inline-block bg-white/10 text-gray-200 border border-white/20 text-[11px] md:text-xs px-3.5 py-1 rounded-full font-medium tracking-wider uppercase mb-3">
+                {{ $banner->subtitle }}
+            </span>
+            @endif
+
+            @if(!empty($banner->title))
+            <h1
+                class="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-snug max-w-4xl mx-auto mb-4 text-white/95">
+                {{ $banner->title }}
+            </h1>
+            @endif
+
+            @if(!empty($banner->description))
+            <p class="text-base md:text-lg font-normal text-gray-200/90 max-w-2xl mx-auto mb-7 leading-relaxed">
+                {{ $banner->description }}
+            </p>
+            @endif
+        </div>
+    </div>
+    @endforeach
+
+    @if(count($banners) > 1)
+    <!-- Slider Dots Navigation -->
+    <div class="absolute bottom-6 left-0 right-0 flex justify-center space-x-2 z-20">
+        <template x-for="i in total" :key="i">
+            <button @click="goToSlide(i - 1)" class="w-2.5 h-2.5 rounded-full transition-all"
+                :class="activeSlide === (i - 1) ? 'bg-white w-6' : 'bg-white/40'"></button>
+        </template>
+    </div>
+    @endif
+</section>
+@endif
+
+@php
+$featuredServices = \App\Models\Service::whereNull('parent_id')
+->latest()
+->take(6)
+->get();
+@endphp
+
+@if($featuredServices->count() > 0)
+<section class="py-12 md:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($featuredServices as $service)
+            <a href="{{ route('services.show', $service->slug) }}"
+                class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 block bg-gray-900">
+                @if($service->image)
+                <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->title }}"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                @else
+                <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
+                    No Image
+                </div>
+                @endif
+
+                <!-- Dark bottom gradient for readable text -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+
+                <!-- Title & Short Description -->
+                <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <h3 class="text-lg md:text-xl font-bold leading-snug group-hover:text-sky-300 transition-colors">
+                        {{ $service->title }}
+                    </h3>
+                    @if($service->description)
+                    <p class="mt-1.5 text-xs md:text-sm text-gray-200 line-clamp-2 leading-relaxed">
+                        {{ \Illuminate\Support\Str::limit(strip_tags($service->description), 115) }}
+                    </p>
+                    @endif
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+@php
+$featuredProducts = \App\Models\Product::whereIn('id', function ($query) {
+$query->selectRaw('MIN(id)')
+->from('products')
+->whereIn('title', ['Pool Fittings', 'Pool Pumps', 'Pool Filters'])
+->groupBy('title');
+})->get();
+@endphp
+
+@if($featuredProducts->count() > 0)
+<section class="py-12 md:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($featuredProducts as $product)
+            <a href="{{ url('/products/category/' . urlencode($product->title)) }}"
+                class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 block bg-gray-900">
+                @if($product->image)
+                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->title }}"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                @else
+                <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
+                    No Image
+                </div>
+                @endif
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+
+                <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <h3 class="text-lg md:text-xl font-bold leading-snug group-hover:text-sky-300 transition-colors">
+                        {{ $product->title }}
+                    </h3>
+                    @if($product->description)
+                    <p class="mt-1.5 text-xs md:text-sm text-gray-200 line-clamp-2 leading-relaxed">
+                        {{ \Illuminate\Support\Str::limit(strip_tags($product->description), 115) }}
+                    </p>
+                    @endif
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+<!-- 2. About Us Section -->
+<section class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Left Image (Dynamic from Admin) -->
+            <div class="relative">
+                <img src="{{ !empty($about->image_top) ? asset($about->image_top) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
+                    alt="Swimming Pool Construction" class="rounded-2xl shadow-2xl w-full h-[400px] object-cover">
+
+                <div
+                    class="absolute -bottom-6 -right-6 bg-blue-600 text-white p-6 rounded-2xl shadow-xl hidden sm:block">
+                    <p class="text-4xl font-black">16+</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider">Years of Experience</p>
+                </div>
+            </div>
+
+            <!-- Right Content (Dynamic from Admin) -->
+            <div>
+                <span class="text-blue-600 font-bold uppercase tracking-widest text-xs">
+                    {{ $about->badge ?? 'Who We Are' }}
+                </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-6">
+                    {{ $about->title ?? 'Leading Swimming Pool & Water Treatment Manufacturers' }}
+                </h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    {{ $about->description_1 ?? 'Gaurav International is a trusted name in design, construction, and
+                    maintenance of high-quality swimming pools, commercial water treatment plants, and luxury fountain
+                    systems.' }}
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    {{ $about->description_2 ?? 'We deliver turnkey solutions for residential complexes, hotels,
+                    resorts, and commercial hubs with focus on durability, safety, and modern filtration technologies.'
+                    }}
+                </p>
+
+                <div class="grid grid-cols-2 gap-4 border-t border-gray-100 pt-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-blue-600 text-xl"></i>
+                        <span class="font-semibold text-gray-800 text-sm">ISO Certified Quality</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-blue-600 text-xl"></i>
+                        <span class="font-semibold text-gray-800 text-sm">Pan India Services</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-blue-600 text-xl"></i>
+                        <span class="font-semibold text-gray-800 text-sm">Turnkey Projects</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-blue-600 text-xl"></i>
+                        <span class="font-semibold text-gray-800 text-sm">24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 5. Why Choose Us Section -->
+@include('partials.why-work-with-us')
+
+
+<!-- 6. Quick Enquiry Section -->
+<section id="enquiry" class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto bg-gray-50 border border-gray-200 rounded-2xl p-8 md:p-12 shadow-xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-gray-900">Request A Quick Quote</h2>
+                <p class="text-gray-600 text-sm mt-1">Fill out the form below and our engineering team will get back to
+                    you within 24 hours.</p>
+            </div>
+
+            <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
+                @csrf
+                <!-- Source hide kar ke track karenge ki lead Home page se aayi hai -->
+                <input type="hidden" name="source" value="home_page">
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Your Name</label>
+                    <input type="text" name="name" class="w-full border rounded-lg p-3 text-sm bg-white outline-none"
+                        required>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Email Address</label>
+                        <input type="email" name="email"
+                            class="w-full border rounded-lg p-3 text-sm bg-white outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Phone Number</label>
+                        <input type="text" name="phone"
+                            class="w-full border rounded-lg p-3 text-sm bg-white outline-none" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Your Message</label>
+                    <textarea name="message" rows="3" class="w-full border rounded-lg p-3 text-sm bg-white outline-none"
+                        required></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg text-sm transition">
+                    Submit Inquiry
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+@endsection
