@@ -10,7 +10,7 @@
             @forelse($products as $product)
             <a href="{{ route('products.show', $product->slug) }}" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden group block hover:shadow-md transition">
                 <div class="w-full h-52 bg-gray-900 overflow-hidden">
-                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <img src="{{ \App\Support\Media::url($product->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </div>
                 <div class="p-5">
                     <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">{{ $product->title }}</span>

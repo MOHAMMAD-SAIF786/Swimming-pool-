@@ -38,7 +38,7 @@
                 </div>
                 <div class="md:col-span-2">
                     <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Upload File (Image or Video)</label>
-                    <input type="file" name="media" required class="w-full px-3 py-1.5 border rounded-lg text-sm bg-gray-50">
+                    <input type="file" name="media" accept="image/*,video/mp4,video/webm" required class="w-full px-3 py-1.5 border rounded-lg text-sm bg-gray-50">
                 </div>
             </div>
 
@@ -68,11 +68,11 @@
                         <td class="p-4">
                             @if($banner->type == 'video')
                                 <video class="h-16 w-28 object-cover rounded shadow-sm" muted>
-                                    <source src="{{ asset($banner->image) }}" type="video/mp4">
+                                    <source src="{{ \App\Support\Media::url($banner->image) }}" type="video/mp4">
                                 </video>
                                 <span class="text-[10px] bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded font-bold uppercase block mt-1">Video</span>
                             @else
-                                <img src="{{ asset($banner->image) }}" class="h-16 w-28 object-cover rounded shadow-sm">
+                                <img src="{{ \App\Support\Media::url($banner->image) }}" class="h-16 w-28 object-cover rounded shadow-sm">
                                 <span class="text-[10px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded font-bold uppercase block mt-1">Image</span>
                             @endif
                         </td>

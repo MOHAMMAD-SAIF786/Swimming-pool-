@@ -20,7 +20,7 @@
         <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
             <div>
                 @if($blog->image)
-                    <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" class="w-full h-52 object-cover">
+                    <img src="{{ \App\Support\Media::url($blog->image) }}" alt="{{ $blog->title }}" class="w-full h-52 object-cover">
                 @else
                     <div class="w-full h-52 bg-gray-100 flex items-center justify-center text-gray-400">No Image</div>
                 @endif

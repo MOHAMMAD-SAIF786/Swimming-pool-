@@ -127,6 +127,7 @@
         </div>
     </div>
 
+    <script src="{{ asset('js/admin-file-compression.js') }}" defer></script>
 </body>
 
 </html>

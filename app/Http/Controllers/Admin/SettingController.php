@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Setting;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class SettingController extends Controller
 {
@@ -30,29 +32,38 @@ class SettingController extends Controller
             'site_name', 'meta_title', 'footer_about', 'phone', 'phone_alternate',
             'email', 'address', 'whatsapp', 'facebook', 'instagram', 'youtube'
         );
+        $oldFiles = [];
 
         // Logo Upload
         if ($request->hasFile('logo')) {
-            if ($setting->logo && file_exists(public_path($setting->logo))) {
-                unlink(public_path($setting->logo));
+            if ($setting->logo && Str::startsWith($setting->logo, 'site-media/')) {
+                $oldFiles[] = $setting->logo;
             }
-            $logoName = time() . '_logo.' . $request->logo->extension();
-            $request->logo->move(public_path('uploads/settings'), $logoName);
-            $data['logo'] = 'uploads/settings/' . $logoName;
+            $data['logo'] = $request->file('logo')->storeAs(
+                'site-media/settings',
+                Str::uuid() . '_logo.' . $request->file('logo')->extension(),
+                'public'
+            );
         }
 
         // Favicon Upload
         if ($request->hasFile('favicon')) {
-            if ($setting->favicon && file_exists(public_path($setting->favicon))) {
-                unlink(public_path($setting->favicon));
+            if ($setting->favicon && Str::startsWith($setting->favicon, 'site-media/')) {
+                $oldFiles[] = $setting->favicon;
             }
-            $faviconName = time() . '_favicon.' . $request->favicon->extension();
-            $request->favicon->move(public_path('uploads/settings'), $faviconName);
-            $data['favicon'] = 'uploads/settings/' . $faviconName;
+            $data['favicon'] = $request->file('favicon')->storeAs(
+                'site-media/settings',
+                Str::uuid() . '_favicon.' . $request->file('favicon')->extension(),
+                'public'
+            );
         }
 
         $setting->fill($data);
         $setting->save();
+
+        foreach ($oldFiles as $oldFile) {
+            Storage::disk('public')->delete($oldFile);
+        }
 
         return redirect()->back()->with('success', 'Website branding and settings updated successfully!');
     }

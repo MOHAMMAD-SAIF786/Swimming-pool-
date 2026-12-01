@@ -30,7 +30,7 @@
                     <tr class="hover:bg-gray-50 align-top">
                         <td class="py-4 px-4 w-28">
                             @if($service->image)
-                                <img src="{{ asset('storage/' . $service->image) }}"
+                                <img src="{{ \App\Support\Media::url($service->image) }}"
                                      alt="{{ $service->title }}"
                                      class="w-20 h-16 object-cover rounded-lg border">
                             @else

@@ -1,0 +1,62 @@
+# Vercel deployment with FrankenPHP
+
+The root `Dockerfile` builds the Vite assets and serves Laravel with FrankenPHP. Vercel's Container Runtime is currently in beta. The included `vercel.json` selects that runtime.
+
+## Vercel environment variables
+
+Add these in the Vercel project settings for Production and Preview. Keep all credentials in Vercel's encrypted environment variables; never commit them.
+
+| Variable | Value |
+| --- | --- |
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+| `APP_MAINTENANCE_DRIVER` | `cache` |
+| `APP_MAINTENANCE_STORE` | `database` |
+| `APP_KEY` | Generate with `php artisan key:generate --show` |
+| `APP_URL` | Your deployed site URL |
+| `DB_CONNECTION` | `pgsql` |
+| `DB_URL` | Neon connection URL (secret) |
+| `DB_ENDPOINT` | Optional Neon endpoint ID for clients without TLS SNI support |
+| `FILESYSTEM_DISK` | `s3` |
+| `PUBLIC_DISK_DRIVER` | `s3` |
+| `AWS_ACCESS_KEY_ID` | Filebase access key (secret) |
+| `AWS_SECRET_ACCESS_KEY` | Filebase secret key (secret) |
+| `AWS_DEFAULT_REGION` | `auto` |
+| `AWS_BUCKET` | Filebase bucket name |
+| `AWS_ENDPOINT` | `https://s3.filebase.io` |
+| `AWS_USE_PATH_STYLE_ENDPOINT` | `false` |
+| `LOG_CHANNEL` | `stderr` |
+| `SESSION_DRIVER` | `database` |
+| `CACHE_STORE` | `database` |
+| `QUEUE_CONNECTION` | `database` |
+
+Database-backed admin content and enquiries use Neon. Admin uploads use the S3-compatible `public` disk and are stored in Filebase; the database and filesystem defaults point to these remote services instead of local SQLite/storage. The root `swimming_pool_db` SQLite file is an import backup only, excluded from the container, and is not used at runtime.
+
+The configured Filebase bucket may remain private (including on the Free plan). Media links are generated as signed URLs that expire after 24 hours. Existing files in `storage/app/public` map to Filebase keys with the same relative paths; existing `public/uploads` files map to keys prefixed with `uploads/`. Copy those files to Filebase before deployment. `public/uploads` is excluded from the Docker image, and legacy `uploads/...` database paths resolve through Filebase.
+
+Run database migrations once, from a trusted environment with the same `DB_URL` set:
+
+```sh
+php artisan migrate --force
+```
+
+Do not run migrations at container startup: Vercel can start multiple instances concurrently. The container uses `/tmp` for Laravel's temporary storage; it is not persistent. Do not rely on it for application data.
+
+Admin images are compressed in the browser to at most 1 MB each. Banner videos are limited to 4 MB to keep multipart requests below Vercel's 4.5 MB request-body limit.
+
+## Build and deploy
+
+Build locally with Docker:
+
+```sh
+docker build -t swimming-pool .
+```
+
+Then connect the GitHub repository to Vercel and deploy, or use the Vercel CLI:
+
+```sh
+vercel deploy
+vercel deploy --prod
+```
+
+The container listens on port 80 by default and respects Vercel's `PORT` environment variable.

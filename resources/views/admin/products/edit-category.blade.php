@@ -85,7 +85,7 @@
                         <tr class="hover:bg-gray-50 align-top">
                             <td class="py-3.5 px-4 w-24">
                                 @if($sub->image)
-                                    <img src="{{ asset('storage/' . $sub->image) }}"
+                                    <img src="{{ \App\Support\Media::url($sub->image) }}"
                                          alt="{{ $sub->display_title }}"
                                          class="w-16 h-14 object-cover rounded-lg border">
                                 @else

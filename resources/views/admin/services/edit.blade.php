@@ -92,7 +92,7 @@
                     <div class="border border-gray-200 rounded-xl p-3 bg-gray-50 space-y-2">
                         <div class="text-xs font-semibold text-gray-600">{{ $slot['label'] }}</div>
                         @if($imgPath)
-                            <img src="{{ asset('storage/' . $imgPath) }}"
+                            <img src="{{ \App\Support\Media::url($imgPath) }}"
                                  alt="{{ $slot['label'] }}"
                                  class="w-full h-28 object-cover rounded-lg border bg-white">
                         @else

@@ -54,7 +54,7 @@
                     <tr>
                         <td class="p-4">
                             @if($video->thumbnail)
-                                <img src="{{ asset('storage/' . $video->thumbnail) }}" class="w-12 h-8 object-cover rounded">
+                                <img src="{{ \App\Support\Media::url($video->thumbnail) }}" class="w-12 h-8 object-cover rounded">
                             @else
                                 <span class="text-gray-400">Default</span>
                             @endif

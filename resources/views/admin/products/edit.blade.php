@@ -29,7 +29,7 @@
 
         <div class="flex flex-col sm:flex-row sm:items-center gap-5">
             @if($product->image)
-                <img src="{{ asset('storage/' . $product->image) }}"
+                <img src="{{ \App\Support\Media::url($product->image) }}"
                      alt="{{ $displayTitle }}"
                      class="w-28 h-20 object-cover rounded-lg border">
             @endif

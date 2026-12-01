@@ -20,7 +20,7 @@
 
             @if($blog->image)
             <div class="rounded-2xl overflow-hidden shadow-sm border border-gray-200">
-                <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" class="w-full max-h-[450px] object-cover">
+                <img src="{{ \App\Support\Media::url($blog->image) }}" alt="{{ $blog->title }}" class="w-full max-h-[450px] object-cover">
             </div>
             @endif
 
@@ -38,7 +38,7 @@
                     @forelse($recentBlogs as $recent)
                     <div class="flex gap-4 items-center group">
                         @if($recent->image)
-                        <img src="{{ asset('storage/' . $recent->image) }}" alt="{{ $recent->title }}" class="w-20 h-16 object-cover rounded-lg shrink-0">
+                        <img src="{{ \App\Support\Media::url($recent->image) }}" alt="{{ $recent->title }}" class="w-20 h-16 object-cover rounded-lg shrink-0">
                         @endif
                         <div>
                             <span class="text-[10px] text-gray-400 font-semibold block">

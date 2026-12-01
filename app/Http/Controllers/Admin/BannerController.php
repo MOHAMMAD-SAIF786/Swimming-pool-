@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Banner;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class BannerController extends Controller
 {
@@ -18,19 +20,20 @@ class BannerController extends Controller
     {
         $request->validate([
             'type' => 'required|in:image,video',
-            'media' => 'required|file|mimes:jpeg,png,jpg,webp,mp4,webm|max:20480',
+            'media' => 'required|file|mimes:jpeg,png,jpg,webp,mp4,webm|max:4096',
         ]);
 
         $data = $request->only('title', 'subtitle', 'type', 'button_text', 'button_link');
 
         if ($request->hasFile('media')) {
-        $file = $request->file('media');
-        $fileName = time() . '.' . $file->extension();
-        $folder = $request->type == 'video' ? 'uploads/banners/videos' : 'uploads/banners/images';
-        
-        $file->move(public_path($folder), $fileName);
-        $data['image'] = $folder . '/' . $fileName; // hum 'image' column me hi file path store kar rahe hain
-    }
+            $file = $request->file('media');
+            $folder = $request->type === 'video' ? 'site-media/banners/videos' : 'site-media/banners/images';
+            $data['image'] = $file->storeAs(
+                $folder,
+                Str::uuid() . '.' . $file->extension(),
+                'public'
+            );
+        }
 
         Banner::create($data);
 
@@ -40,8 +43,8 @@ class BannerController extends Controller
     public function destroy($id)
     {
         $banner = Banner::findOrFail($id);
-        if ($banner->image && file_exists(public_path($banner->image))) {
-            unlink(public_path($banner->image));
+        if ($banner->image && Str::startsWith($banner->image, 'site-media/')) {
+            Storage::disk('public')->delete($banner->image);
         }
         $banner->delete();
 

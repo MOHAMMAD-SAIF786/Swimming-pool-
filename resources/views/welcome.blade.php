@@ -56,14 +56,14 @@ treatment solutions in India.')
         @if(!empty($banner->image))
         @if($banner->type === 'video')
         <div class="absolute inset-0 overflow-hidden flex items-center justify-center bg-black">
-            <video src="{{ asset(ltrim($banner->image, '/')) }}" autoplay muted playsinline preload="auto"
+            <video src="{{ \App\Support\Media::url($banner->image) }}" autoplay muted playsinline preload="auto"
                 @ended="if (total > 1 && activeSlide === {{ $index }}) nextSlide()"
                 class="w-full h-full object-cover opacity-55">
             </video>
         </div>
         @else
         <div class="absolute inset-0 bg-cover bg-center opacity-55"
-            style="background-image: url('{{ asset(ltrim($banner->image, '/')) }}');"></div>
+            style="background-image: url('{{ \App\Support\Media::url($banner->image) }}');"></div>
         @endif
         @endif
 
@@ -120,7 +120,7 @@ $featuredServices = \App\Models\Service::whereNull('parent_id')
             <a href="{{ route('services.show', $service->slug) }}"
                 class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 block bg-gray-900">
                 @if($service->image)
-                <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->title }}"
+                <img src="{{ \App\Support\Media::url($service->image) }}" alt="{{ $service->title }}"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 @else
                 <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
@@ -166,7 +166,7 @@ $query->selectRaw('MIN(id)')
             <a href="{{ url('/products/category/' . urlencode($product->title)) }}"
                 class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 block bg-gray-900">
                 @if($product->image)
-                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->title }}"
+                <img src="{{ \App\Support\Media::url($product->image) }}" alt="{{ $product->title }}"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 @else
                 <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
@@ -200,7 +200,7 @@ $query->selectRaw('MIN(id)')
 
             <!-- Left Image (Dynamic from Admin) -->
             <div class="relative">
-                <img src="{{ !empty($about->image_top) ? asset($about->image_top) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
+                <img src="{{ !empty($about->image_top) ? \App\Support\Media::url($about->image_top) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
                     alt="Swimming Pool Construction" class="rounded-2xl shadow-2xl w-full h-[400px] object-cover">
 
                 <div

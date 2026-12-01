@@ -59,7 +59,7 @@
                     <input type="file" name="image_top"
                         class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:bg-blue-50 file:text-blue-700">
                     @if(!empty($about->image_top))
-                    <img src="{{ asset($about->image_top) }}" class="h-24 w-full object-cover mt-3 rounded-md border">
+                    <img src="{{ \App\Support\Media::url($about->image_top) }}" class="h-24 w-full object-cover mt-3 rounded-md border">
                     @endif
                 </div>
 
@@ -69,7 +69,7 @@
                     <input type="file" name="image_bottom_left"
                         class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:bg-blue-50 file:text-blue-700">
                     @if(!empty($about->image_bottom_left))
-                    <img src="{{ asset($about->image_bottom_left) }}"
+                    <img src="{{ \App\Support\Media::url($about->image_bottom_left) }}"
                         class="h-24 w-full object-cover mt-3 rounded-md border">
                     @endif
                 </div>
@@ -80,7 +80,7 @@
                     <input type="file" name="image_bottom_right"
                         class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:bg-blue-50 file:text-blue-700">
                     @if(!empty($about->image_bottom_right))
-                    <img src="{{ asset($about->image_bottom_right) }}"
+                    <img src="{{ \App\Support\Media::url($about->image_bottom_right) }}"
                         class="h-24 w-full object-cover mt-3 rounded-md border">
                     @endif
                 </div>

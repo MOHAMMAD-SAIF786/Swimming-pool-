@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Models\AboutSection;
 use App\Models\WorkProcess;
 use App\Models\Testimonial;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class AboutController extends Controller
 {
@@ -48,26 +50,48 @@ class AboutController extends Controller
 
         // Top Image
         if ($request->hasFile('image_top')) {
-            $imgName = time() . '_top.' . $request->image_top->extension();
-            $request->image_top->move(public_path('uploads/about'), $imgName);
-            $data['image_top'] = 'uploads/about/' . $imgName;
+            $data['image_top'] = $request->file('image_top')->storeAs(
+                'site-media/about',
+                Str::uuid() . '_top.' . $request->file('image_top')->extension(),
+                'public'
+            );
         }
 
         // Bottom Left Image
         if ($request->hasFile('image_bottom_left')) {
-            $imgName = time() . '_b_left.' . $request->image_bottom_left->extension();
-            $request->image_bottom_left->move(public_path('uploads/about'), $imgName);
-            $data['image_bottom_left'] = 'uploads/about/' . $imgName;
+            $data['image_bottom_left'] = $request->file('image_bottom_left')->storeAs(
+                'site-media/about',
+                Str::uuid() . '_b_left.' . $request->file('image_bottom_left')->extension(),
+                'public'
+            );
         }
 
         // Bottom Right Image
         if ($request->hasFile('image_bottom_right')) {
-            $imgName = time() . '_b_right.' . $request->image_bottom_right->extension();
-            $request->image_bottom_right->move(public_path('uploads/about'), $imgName);
-            $data['image_bottom_right'] = 'uploads/about/' . $imgName;
+            $data['image_bottom_right'] = $request->file('image_bottom_right')->storeAs(
+                'site-media/about',
+                Str::uuid() . '_b_right.' . $request->file('image_bottom_right')->extension(),
+                'public'
+            );
+        }
+
+        $existing = AboutSection::find(1);
+        $oldImages = [];
+        foreach (['image_top', 'image_bottom_left', 'image_bottom_right'] as $imageField) {
+            if (
+                isset($data[$imageField]) &&
+                $existing?->$imageField &&
+                Str::startsWith($existing->$imageField, 'site-media/')
+            ) {
+                $oldImages[] = $existing->$imageField;
+            }
         }
 
         AboutSection::updateOrCreate(['id' => 1], $data);
+
+        foreach ($oldImages as $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()->back()->with('success', 'About Us content updated successfully!');
     }

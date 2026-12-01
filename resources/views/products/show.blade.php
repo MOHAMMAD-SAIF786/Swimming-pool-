@@ -2,7 +2,7 @@
 
 @section('content')
 @php
-    $mainImage = $product->image ? asset('storage/' . $product->image) : asset('images/placeholder.png');
+    $mainImage = $product->image ? \App\Support\Media::url($product->image) : asset('images/placeholder.png');
     $productName = $product->name ?? \Illuminate\Support\Str::title(str_replace('-', ' ', $product->slug));
     $categoryName = $product->parent?->title ?? $product->title;
 @endphp
@@ -55,7 +55,7 @@
                         <a href="{{ route('products.show', $child->slug) }}"
                            class="block border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition bg-gray-50">
                             @if($child->image)
-                                <img src="{{ asset('storage/' . $child->image) }}"
+                                <img src="{{ \App\Support\Media::url($child->image) }}"
                                      alt="{{ $childName }}"
                                      class="w-full h-44 object-cover">
                             @endif

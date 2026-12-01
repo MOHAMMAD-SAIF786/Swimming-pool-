@@ -20,7 +20,7 @@
 @php
     $siteTitle = $siteSettings['site_name'] ?? 'Gaurav International';
     $headerLogo = !empty($siteSettings['logo'])
-        ? (str_starts_with($siteSettings['logo'], 'http') ? $siteSettings['logo'] : asset(ltrim($siteSettings['logo'], '/')))
+        ? \App\Support\Media::url($siteSettings['logo'])
         : asset('images/ready-made-swimming-pool-logo.png');
 
     $homeUrl = url('/');
@@ -300,8 +300,7 @@
 
     $siteTitle = $siteSettings['site_name'] ?? 'Ready Made Swimming Pool';
     $footerLogo = !empty($siteSettings['logo'])
-    ? (str_starts_with($siteSettings['logo'], 'http') ? $siteSettings['logo'] : asset(ltrim($siteSettings['logo'],
-    '/')))
+    ? \App\Support\Media::url($siteSettings['logo'])
     : asset('images/ready-made-swimming-pool-logo.png');
 
     $adminLoginUrl = \Illuminate\Support\Facades\Route::has('admin.login')

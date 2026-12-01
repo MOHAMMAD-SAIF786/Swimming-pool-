@@ -34,7 +34,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 @forelse($galleries as $item)
                 <div class="relative group bg-gray-100 rounded-lg overflow-hidden border border-gray-200 aspect-square">
-                    <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" class="w-full h-full object-cover">
+                    <img src="{{ \App\Support\Media::url($item->image) }}" alt="{{ $item->title }}" class="w-full h-full object-cover">
                     
                     <!-- Hover Delete Overlay -->
                     <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-2">

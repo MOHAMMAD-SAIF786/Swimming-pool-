@@ -5,13 +5,13 @@
     $galleryUrls = collect();
 
     if (!empty($service->image)) {
-        $galleryUrls->push(asset('storage/' . $service->image));
+        $galleryUrls->push(\App\Support\Media::url($service->image));
     }
 
     if (!empty($service->gallery_images) && is_array($service->gallery_images)) {
         foreach ($service->gallery_images as $path) {
             if (!empty($path)) {
-                $url = asset('storage/' . $path);
+                $url = \App\Support\Media::url($path);
                 if (!$galleryUrls->contains($url)) {
                     $galleryUrls->push($url);
                 }

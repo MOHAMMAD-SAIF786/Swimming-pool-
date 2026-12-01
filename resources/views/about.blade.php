@@ -47,14 +47,14 @@
         <div class="flex flex-col gap-4">
             <!-- Top Full-Width Image -->
             <div class="w-full">
-                <img src="{{ !empty($about->image_top) ? asset($about->image_top) : 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1000&auto=format&fit=crop' }}"
+                <img src="{{ !empty($about->image_top) ? \App\Support\Media::url($about->image_top) : 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1000&auto=format&fit=crop' }}"
                     alt="Main Image" class="rounded-xl shadow-lg w-full h-56 object-cover">
             </div>
             <!-- Bottom Two Half-Width Images -->
             <div class="grid grid-cols-2 gap-4">
-                <img src="{{ !empty($about->image_bottom_left) ? asset($about->image_bottom_left) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
+                <img src="{{ !empty($about->image_bottom_left) ? \App\Support\Media::url($about->image_bottom_left) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
                     alt="Left Sub Image" class="rounded-xl shadow-md w-full h-40 object-cover">
-                <img src="{{ !empty($about->image_bottom_right) ? asset($about->image_bottom_right) : 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop' }}"
+                <img src="{{ !empty($about->image_bottom_right) ? \App\Support\Media::url($about->image_bottom_right) : 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop' }}"
                     alt="Right Sub Image" class="rounded-xl shadow-md w-full h-40 object-cover">
             </div>
         </div>

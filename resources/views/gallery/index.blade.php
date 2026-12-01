@@ -18,8 +18,8 @@
     <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         @forelse($galleries as $item)
         <div class="group relative bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer aspect-square"
-             @click="activeImg = '{{ asset('storage/' . $item->image) }}'; openModal = true">
-            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title ?? 'Gallery Image' }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+             @click="activeImg = '{{ \App\Support\Media::url($item->image) }}'; openModal = true">
+            <img src="{{ \App\Support\Media::url($item->image) }}" alt="{{ $item->title ?? 'Gallery Image' }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             
             @if($item->title)
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white text-xs font-semibold translate-y-full group-hover:translate-y-0 transition duration-300">
