@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 
+# The container's libpq supports TLS SNI; avoid a conflicting legacy Neon endpoint option.
+unset DB_ENDPOINT
+
 storage_path="${LARAVEL_STORAGE_PATH:-/tmp/laravel-storage}"
 
 mkdir -p \

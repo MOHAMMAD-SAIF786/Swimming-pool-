@@ -13,16 +13,19 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind('db.connector.pgsql', NeonPostgresConnector::class);
+        $this->app->scoped('siteSettings', function () {
+            if (! Schema::hasTable('settings')) {
+                return [];
+            }
+
+            return Setting::query()->first()?->toArray() ?? [];
+        });
     }
 
     public function boot(): void
     {
-        if (Schema::hasTable('settings')) {
-            // Single row uthane ke liye first() use karein, aur array me convert karein
-            $settings = Setting::first();
-            $siteSettings = $settings ? $settings->toArray() : [];
-
-            View::share('siteSettings', $siteSettings);
-        }
+        View::composer('*', function ($view) {
+            $view->with('siteSettings', $this->app->make('siteSettings'));
+        });
     }
 }

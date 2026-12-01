@@ -16,7 +16,7 @@ Add these in the Vercel project settings for Production and Preview. Keep all cr
 | `APP_URL` | Your deployed site URL |
 | `DB_CONNECTION` | `pgsql` |
 | `DB_URL` | Neon connection URL (secret) |
-| `DB_ENDPOINT` | Optional Neon endpoint ID for clients without TLS SNI support |
+| `DB_ENDPOINT` | Do not set for Vercel; the container uses TLS SNI. This is only for older local clients. |
 | `FILESYSTEM_DISK` | `s3` |
 | `PUBLIC_DISK_DRIVER` | `s3` |
 | `AWS_ACCESS_KEY_ID` | Filebase access key (secret) |
