@@ -7,8 +7,17 @@ export APP_DEBUG=false
 # The container's libpq supports TLS SNI; avoid a conflicting legacy Neon endpoint option.
 unset DB_ENDPOINT
 
-if [ -z "${AWS_ACCESS_KEY_ID:-}" ] || [ -z "${AWS_SECRET_ACCESS_KEY:-}" ]; then
-    echo "Missing Filebase credentials: set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY in the deployment environment." >&2
+# Vercel owns the AWS_* namespace, so Filebase settings use FILEBASE_* and the
+# credentials are normalised back to AWS_* for SDK paths that read the env implicitly.
+FILEBASE_ACCESS_KEY_ID="${FILEBASE_ACCESS_KEY_ID:-${AWS_ACCESS_KEY_ID:-}}"
+FILEBASE_SECRET_ACCESS_KEY="${FILEBASE_SECRET_ACCESS_KEY:-${AWS_SECRET_ACCESS_KEY:-}}"
+export FILEBASE_ACCESS_KEY_ID FILEBASE_SECRET_ACCESS_KEY
+export AWS_ACCESS_KEY_ID="$FILEBASE_ACCESS_KEY_ID"
+export AWS_SECRET_ACCESS_KEY="$FILEBASE_SECRET_ACCESS_KEY"
+unset AWS_SESSION_TOKEN
+
+if [ -z "$FILEBASE_ACCESS_KEY_ID" ] || [ -z "$FILEBASE_SECRET_ACCESS_KEY" ]; then
+    echo "Missing Filebase credentials: set FILEBASE_ACCESS_KEY_ID and FILEBASE_SECRET_ACCESS_KEY in the deployment environment." >&2
     exit 1
 fi
 
