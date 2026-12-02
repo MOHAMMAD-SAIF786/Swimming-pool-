@@ -19,8 +19,8 @@ Add these in the Vercel project settings for Production and Preview. Keep all cr
 | `DB_ENDPOINT` | Do not set for Vercel; the container uses TLS SNI. This is only for older local clients. |
 | `FILESYSTEM_DISK` | `s3` |
 | `PUBLIC_DISK_DRIVER` | `s3` |
-| `AWS_ACCESS_KEY_ID` | Filebase access key (secret) |
-| `AWS_SECRET_ACCESS_KEY` | Filebase secret key (secret) |
+| `FILEBASE_ACCESS_KEY_ID` | Filebase access key (secret) |
+| `FILEBASE_SECRET_ACCESS_KEY` | Filebase secret key (secret) |
 | `AWS_DEFAULT_REGION` | `auto` |
 | `AWS_BUCKET` | Filebase bucket name |
 | `AWS_ENDPOINT` | `https://s3.filebase.io` |
@@ -29,6 +29,8 @@ Add these in the Vercel project settings for Production and Preview. Keep all cr
 | `SESSION_DRIVER` | `database` |
 | `CACHE_STORE` | `database` |
 | `QUEUE_CONNECTION` | `database` |
+
+Filebase credentials must not use the `AWS_*` names: Vercel's Function runtime owns that namespace and may inject or override it, so the values never reach the container. The container entrypoint validates `FILEBASE_*` (falling back to `AWS_*` for local runs) and exports them as `AWS_*` for the S3 SDK.
 
 Database-backed admin content and enquiries use Neon. Admin uploads use the S3-compatible `public` disk and are stored in Filebase; the database and filesystem defaults point to these remote services instead of local SQLite/storage. The root `swimming_pool_db` SQLite file is an import backup only, excluded from the container, and is not used at runtime.
 

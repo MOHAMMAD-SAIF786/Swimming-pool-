@@ -44,8 +44,8 @@ return [
             'url' => env('AWS_URL') ?: rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'private',
             'credentials' => [
-                'key' => env('AWS_ACCESS_KEY_ID'),
-                'secret' => env('AWS_SECRET_ACCESS_KEY'),
+                'key' => env('FILEBASE_ACCESS_KEY_ID') ?: env('AWS_ACCESS_KEY_ID'),
+                'secret' => env('FILEBASE_SECRET_ACCESS_KEY') ?: env('AWS_SECRET_ACCESS_KEY'),
             ],
             'region' => env('AWS_DEFAULT_REGION'),
             'bucket' => env('AWS_BUCKET'),
@@ -58,8 +58,8 @@ return [
         's3' => [
             'driver' => 's3',
             'credentials' => [
-                'key' => env('AWS_ACCESS_KEY_ID'),
-                'secret' => env('AWS_SECRET_ACCESS_KEY'),
+                'key' => env('FILEBASE_ACCESS_KEY_ID') ?: env('AWS_ACCESS_KEY_ID'),
+                'secret' => env('FILEBASE_SECRET_ACCESS_KEY') ?: env('AWS_SECRET_ACCESS_KEY'),
             ],
             'region' => env('AWS_DEFAULT_REGION'),
             'bucket' => env('AWS_BUCKET'),
