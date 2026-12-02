@@ -61,8 +61,8 @@ APP_MAINTENANCE_STORE=database \
     CACHE_STORE=database \
     SESSION_DRIVER=database \
     QUEUE_CONNECTION=database \
-    AWS_DEFAULT_REGION=auto \
-    AWS_ENDPOINT=https://s3.filebase.io \
+    FILEBASE_REGION=auto \
+    FILEBASE_ENDPOINT=https://s3.filebase.io \
     LARAVEL_STORAGE_PATH=/tmp/laravel-storage \
     LOG_CHANNEL=stderr
 

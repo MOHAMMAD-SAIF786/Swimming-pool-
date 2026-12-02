@@ -7,8 +7,8 @@ export APP_DEBUG=false
 # The container's libpq supports TLS SNI; avoid a conflicting legacy Neon endpoint option.
 unset DB_ENDPOINT
 
-# Vercel owns the AWS_* credential names, so Filebase secrets use FILEBASE_* and are
-# normalised back to AWS_* for SDK paths that read the environment implicitly.
+# Vercel owns the AWS_* namespace, so Filebase settings use FILEBASE_* and the
+# credentials are normalised back to AWS_* for SDK paths that read the env implicitly.
 FILEBASE_ACCESS_KEY_ID="${FILEBASE_ACCESS_KEY_ID:-${AWS_ACCESS_KEY_ID:-}}"
 FILEBASE_SECRET_ACCESS_KEY="${FILEBASE_SECRET_ACCESS_KEY:-${AWS_SECRET_ACCESS_KEY:-}}"
 export FILEBASE_ACCESS_KEY_ID FILEBASE_SECRET_ACCESS_KEY

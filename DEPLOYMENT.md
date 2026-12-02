@@ -21,16 +21,17 @@ Add these in the Vercel project settings for Production and Preview. Keep all cr
 | `PUBLIC_DISK_DRIVER` | `s3` |
 | `FILEBASE_ACCESS_KEY_ID` | Filebase access key (secret) |
 | `FILEBASE_SECRET_ACCESS_KEY` | Filebase secret key (secret) |
-| `AWS_DEFAULT_REGION` | `auto` |
-| `AWS_BUCKET` | Filebase bucket name |
-| `AWS_ENDPOINT` | `https://s3.filebase.io` |
-| `AWS_USE_PATH_STYLE_ENDPOINT` | `false` |
+| `FILEBASE_REGION` | `auto` |
+| `FILEBASE_BUCKET` | Filebase bucket name |
+| `FILEBASE_URL` | Optional public/signed URL base |
+| `FILEBASE_ENDPOINT` | `https://s3.filebase.io` |
+| `FILEBASE_USE_PATH_STYLE_ENDPOINT` | `false` |
 | `LOG_CHANNEL` | `stderr` |
 | `SESSION_DRIVER` | `database` |
 | `CACHE_STORE` | `database` |
 | `QUEUE_CONNECTION` | `database` |
 
-Filebase credentials must not use the `AWS_*` names: Vercel's Function runtime owns that namespace and may inject or override it, so the values never reach the container. The container entrypoint validates `FILEBASE_*` (falling back to `AWS_*` for local runs) and exports them as `AWS_*` for the S3 SDK.
+All Filebase settings use the `FILEBASE_*` names, not `AWS_*`: Vercel's Function runtime owns the AWS namespace and may inject, override, or drop it, so those values never reach the container reliably. The container entrypoint validates the credentials and exports them as `AWS_*` for SDK paths that read the environment implicitly. Local `.env` files may keep `AWS_*` names — config falls back to them.
 
 Database-backed admin content and enquiries use Neon. Admin uploads use the S3-compatible `public` disk and are stored in Filebase; the database and filesystem defaults point to these remote services instead of local SQLite/storage. The root `swimming_pool_db` SQLite file is an import backup only, excluded from the container, and is not used at runtime.
 
