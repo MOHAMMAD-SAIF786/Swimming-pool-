@@ -14,6 +14,7 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    'admin_register_key' => env('ADMIN_REGISTER_KEY'),
 
     /*
     |--------------------------------------------------------------------------

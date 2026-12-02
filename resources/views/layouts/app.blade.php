@@ -303,9 +303,7 @@
     ? \App\Support\Media::url($siteSettings['logo'])
     : asset('images/ready-made-swimming-pool-logo.png');
 
-    $adminLoginUrl = \Illuminate\Support\Facades\Route::has('admin.login')
-    ? route('admin.login')
-    : (\Illuminate\Support\Facades\Route::has('login') ? route('login') : url('/admin/login'));
+    $adminLoginUrl = route('admin.login');
     @endphp
 
     <footer class="bg-[#07182c] text-gray-300 pt-14 pb-8 border-t border-gray-800">
