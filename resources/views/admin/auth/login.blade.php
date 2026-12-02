@@ -35,7 +35,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('admin.login.submit') }}" class="space-y-5">
+            <form method="POST" action="{{ route('admin.login.submit', absolute: false) }}" class="space-y-5">
                 @csrf
                 <div>
                     <label for="email" class="mb-1.5 block text-sm font-medium">Email</label>

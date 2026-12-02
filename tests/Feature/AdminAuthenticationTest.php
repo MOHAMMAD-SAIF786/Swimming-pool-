@@ -22,8 +22,13 @@ class AdminAuthenticationTest extends TestCase
 
     public function test_admin_authentication_pages_are_available_to_guests(): void
     {
-        $this->get(route('admin.login'))->assertOk();
-        $this->get(route('admin.register'))->assertOk();
+        $this->get(route('admin.login'))
+            ->assertOk()
+            ->assertSee('action="/admin/login"', false);
+
+        $this->get(route('admin.register'))
+            ->assertOk()
+            ->assertSee('action="/admin/register"', false);
     }
 
     public function test_registration_requires_the_admin_key_and_creates_an_authenticated_user(): void

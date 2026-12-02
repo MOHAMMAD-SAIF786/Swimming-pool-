@@ -31,7 +31,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('admin.register.submit') }}" class="space-y-4">
+            <form method="POST" action="{{ route('admin.register.submit', absolute: false) }}" class="space-y-4">
                 @csrf
                 <div>
                     <label for="name" class="mb-1.5 block text-sm font-medium">Name</label>
