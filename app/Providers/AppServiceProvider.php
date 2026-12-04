@@ -85,7 +85,7 @@ class AppServiceProvider extends ServiceProvider
             $model::deleted($forgetSiteViewData);
         }
 
-        View::composer('layouts.app', function ($view) {
+        View::composer(['layouts.app', 'welcome'], function ($view) {
             $view->with($this->app->make('siteViewData'));
         });
     }

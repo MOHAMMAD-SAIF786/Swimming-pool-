@@ -35,6 +35,7 @@ class SiteViewDataCacheTest extends TestCase
         $this->assertSame($service->id, $viewData['featuredServices']->first()->id);
         $this->assertSame($product->id, $viewData['featuredProducts']->first()->id);
         $this->assertTrue(Cache::has('site-view-data'));
+        $this->get('/')->assertOk();
         $this->get(route('about'))->assertOk();
 
         foreach ([$setting, $product, $service] as $model) {
