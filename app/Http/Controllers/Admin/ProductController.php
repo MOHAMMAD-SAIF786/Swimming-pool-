@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -106,6 +107,7 @@ class ProductController extends Controller
         // Agar category ka title badla hai toh uske sub-products ka title bhi update kar do
         if ($oldTitle !== $data['title']) {
             Product::where('title', $oldTitle)->update(['title' => $data['title']]);
+            Cache::forget('site-view-data');
         }
 
         return redirect()

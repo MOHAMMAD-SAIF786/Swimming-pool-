@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\AboutSection;
-use App\Models\Product; // <-- Category/Service ki jagah Product
 use App\Models\Banner;
 use App\Models\WorkProcess;
 use App\Models\Testimonial;
@@ -15,12 +14,11 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $products = Product::latest()->take(6)->get(); // Welcome page par latest products dikhane ke liye
         $banners = Banner::orderBy('type', 'desc')->get();
         $about = AboutSection::first();
         $processes = WorkProcess::all();
 
-        return view('welcome', compact('products', 'banners', 'about', 'processes'));
+        return view('welcome', compact('banners', 'about', 'processes'));
     }
 
     public function about()

@@ -116,10 +116,6 @@
 
                     <div x-show="open" @click.away="open = false" x-cloak
                         class="absolute left-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-50">
-                        @php
-                        $navCategories = \App\Models\Product::select('title')->distinct()->get();
-                        @endphp
-
                         @foreach($navCategories as $cat)
                         <a href="{{ route('products.category', urlencode($cat->title)) }}"
                             class="block px-4 py-2 text-xs text-gray-700 hover:bg-gray-100 hover:text-blue-600">
@@ -139,10 +135,6 @@
                     <!-- Main Dropdown Box -->
                     <div x-show="serviceOpen" @mouseleave="serviceOpen = false; activeCategory = null" x-cloak
                         class="absolute left-0 mt-2 w-72 bg-white border border-gray-200 rounded-xl shadow-xl py-2 z-50">
-                        @php
-                        $mainServices = \App\Models\Service::whereNull('parent_id')->with('children')->get();
-                        @endphp
-
                         @foreach($mainServices as $service)
                         <div @mouseenter="activeCategory = {{ $service->id }}" class="relative group">
                             <a href="{{ route('services.show', $service->slug) }}"
@@ -206,10 +198,6 @@
 
                     <!-- Dropdown List -->
                     <div x-show="dropdownOpen" x-cloak class="pl-4 space-y-1.5 py-1.5 border-l border-gray-200 ml-2">
-                        @php
-                        $navCategories = \App\Models\Product::select('title')->distinct()->get();
-                        @endphp
-
                         @foreach($navCategories as $cat)
                         @php $catUrl = route('products.category', urlencode($cat->title)); @endphp
                         <a href="{{ $catUrl }}"
@@ -229,10 +217,6 @@
                     </button>
 
                     <div x-show="mobileServiceOpen" x-cloak class="pl-4 space-y-2 py-1.5 border-l border-gray-200 ml-2">
-                        @php
-                        $mainServices = \App\Models\Service::whereNull('parent_id')->with('children')->get();
-                        @endphp
-
                         @foreach($mainServices as $service)
                         @php $srvUrl = route('services.show', $service->slug); @endphp
                         <div>
@@ -285,20 +269,6 @@
     </main>
 
     @php
-    $footerProducts = \App\Models\Product::whereNull('parent_id')
-    ->latest()
-    ->take(6)
-    ->get();
-
-    if ($footerProducts->isEmpty()) {
-    $footerProducts = \App\Models\Product::latest()->take(6)->get();
-    }
-
-    $footerServices = \App\Models\Service::whereNull('parent_id')
-    ->latest()
-    ->take(6)
-    ->get();
-
     $siteTitle = $siteSettings['site_name'] ?? 'Ready Made Swimming Pool';
     $footerLogo = !empty($siteSettings['logo'])
     ? \App\Support\Media::url($siteSettings['logo'])

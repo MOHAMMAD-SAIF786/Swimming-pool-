@@ -119,13 +119,6 @@ treatment solutions in India.')
 </section>
 @endif
 
-@php
-$featuredServices = \App\Models\Service::whereNull('parent_id')
-->latest()
-->take(6)
-->get();
-@endphp
-
 @if($featuredServices->count() > 0)
 <section class="py-12 md:py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -163,15 +156,6 @@ $featuredServices = \App\Models\Service::whereNull('parent_id')
     </div>
 </section>
 @endif
-
-@php
-$featuredProducts = \App\Models\Product::whereIn('id', function ($query) {
-$query->selectRaw('MIN(id)')
-->from('products')
-->whereIn('title', ['Pool Fittings', 'Pool Pumps', 'Pool Filters'])
-->groupBy('title');
-})->get();
-@endphp
 
 @if($featuredProducts->count() > 0)
 <section class="py-12 md:py-16 bg-white">
