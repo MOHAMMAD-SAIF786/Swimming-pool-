@@ -13,6 +13,11 @@ class HeroBannerSequenceTest extends TestCase
     public function test_homepage_renders_video_before_images_and_configures_it_to_advance(): void
     {
         Banner::create([
+            'title' => 'Empty banner',
+            'image' => '',
+            'type' => 'video',
+        ]);
+        Banner::create([
             'title' => 'Banner image one',
             'image' => 'site-media/banners/images/one.jpg',
             'type' => 'image',
@@ -41,6 +46,7 @@ class HeroBannerSequenceTest extends TestCase
         $this->assertNotFalse($secondImagePosition);
         $this->assertTrue($videoPosition < $firstImagePosition);
         $this->assertTrue($firstImagePosition < $secondImagePosition);
+        $this->assertStringNotContainsString('Empty banner', $html);
         $this->assertStringContainsString('muted playsinline', $html);
         $this->assertStringContainsString('preload="metadata"', $html);
         $this->assertStringContainsString('@ended="advanceVideo(0)"', $html);
