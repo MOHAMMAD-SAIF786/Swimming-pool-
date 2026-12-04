@@ -39,7 +39,10 @@ RUN composer install \
 COPY . .
 COPY --from=assets /app/public/build ./public/build
 
-RUN composer dump-autoload --no-dev --no-interaction --optimize \
+RUN mkdir -p bootstrap/cache storage/framework/views \
+    && composer dump-autoload --no-dev --no-interaction --optimize \
+    && php artisan route:cache \
+    && php artisan view:cache \
     && rm -f database/database.sqlite
 
 FROM php-base AS runtime
@@ -64,6 +67,7 @@ APP_MAINTENANCE_STORE=database \
     FILEBASE_REGION=auto \
     FILEBASE_ENDPOINT=https://s3.filebase.io \
     LARAVEL_STORAGE_PATH=/tmp/laravel-storage \
+    VIEW_COMPILED_PATH=/app/storage/framework/views \
     LOG_CHANNEL=stderr
 
 EXPOSE 80
