@@ -47,8 +47,7 @@ class HeroBannerSequenceTest extends TestCase
         $this->assertTrue($videoPosition < $firstImagePosition);
         $this->assertTrue($firstImagePosition < $secondImagePosition);
         $this->assertStringNotContainsString('Empty banner', $html);
-        $this->assertStringContainsString('autoplay muted playsinline', $html);
-        $this->assertStringContainsString('preload="metadata"', $html);
+        $this->assertStringContainsString('autoplay muted playsinline preload="auto"', $html);
         $this->assertStringContainsString('poster="', $html);
         $this->assertStringContainsString('@ended="advanceVideo(0)"', $html);
         $this->assertSame(0, preg_match('/<video\b[^>]*\sloop(?:\s|>)/i', $html));
@@ -57,6 +56,9 @@ class HeroBannerSequenceTest extends TestCase
         $this->assertStringContainsString('HTMLMediaElement.NETWORK_NO_SOURCE', $html);
         $this->assertStringContainsString('video.load()', $html);
         $this->assertStringContainsString('video.play()', $html);
+        $this->assertStringContainsString('waitForVideoReady', $html);
+        $this->assertStringContainsString("'loadeddata'", $html);
+        $this->assertStringContainsString("'canplay'", $html);
         $this->assertStringContainsString('playFailureDelay: 1500', $html);
     }
 }

@@ -22,7 +22,10 @@ treatment solutions in India.')
         activeSlide: 0,
         total: {{ count($banners) }},
         timer: null,
+        playbackId: 0,
+        videoReadyCancel: null,
         maxVideoDuration: 60000,
+        videoReadyTimeout: 8000,
         playFailureDelay: 1500,
         videoPlayFailed: false,
         clearTimer() {
@@ -31,21 +34,32 @@ treatment solutions in India.')
                 this.timer = null;
             }
         },
-        nextSlide() {
+        cancelVideoReadyWait() {
+            if (this.videoReadyCancel !== null) this.videoReadyCancel();
+        },
+        stopSlideTasks() {
+            this.playbackId += 1;
             this.clearTimer();
+            this.cancelVideoReadyWait();
+        },
+        isActivePlayback(index, playbackId) {
+            return this.activeSlide === index && this.playbackId === playbackId;
+        },
+        nextSlide() {
+            this.stopSlideTasks();
             this.activeSlide = (this.activeSlide + 1) % this.total;
             this.$nextTick(() => this.runSlide());
         },
         goToSlide(index) {
             if (index === this.activeSlide) return;
-            this.clearTimer();
+            this.stopSlideTasks();
             this.activeSlide = index;
             this.$nextTick(() => this.runSlide());
         },
         advanceVideo(index) {
             if (this.activeSlide === index) this.nextSlide();
         },
-        scheduleVideoFallback(video, index) {
+        scheduleVideoFallback(video, index, playbackId) {
             this.clearTimer();
             const duration = Number.isFinite(video.duration) ? video.duration * 1000 : 0;
             const delay = duration > 0
@@ -53,25 +67,108 @@ treatment solutions in India.')
                 : this.maxVideoDuration;
             this.timer = setTimeout(() => {
                 this.timer = null;
-                this.advanceVideo(index);
+                if (this.isActivePlayback(index, playbackId)) this.advanceVideo(index);
             }, delay);
         },
         handleVideoMetadata(index, video) {
             if (this.activeSlide === index && !this.videoPlayFailed) {
-                this.scheduleVideoFallback(video, index);
+                this.scheduleVideoFallback(video, index, this.playbackId);
             }
         },
-        handleVideoFailure(index) {
-            if (this.activeSlide !== index) return;
+        waitForVideoReady(video, index, playbackId, waitForSeek, waitForData) {
+            if (video.readyState >= 2 && !video.ended && !video.seeking && !waitForSeek && !waitForData) {
+                return Promise.resolve(true);
+            }
+
+            return new Promise((resolve, reject) => {
+                let settled = false;
+                let timeout = null;
+                let seekComplete = !waitForSeek;
+                let dataReady = !waitForData && video.readyState >= 2;
+
+                const cleanup = () => {
+                    video.removeEventListener('loadeddata', handleDataReady);
+                    video.removeEventListener('canplay', handleDataReady);
+                    video.removeEventListener('seeked', handleSeeked);
+                    video.removeEventListener('error', handleError);
+                    if (timeout !== null) clearTimeout(timeout);
+                    if (this.videoReadyCancel === cancel) this.videoReadyCancel = null;
+                };
+                const finish = (ready, error = null) => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    if (error) reject(error);
+                    else resolve(ready);
+                };
+                const tryFinish = () => {
+                    if (!this.isActivePlayback(index, playbackId)) return finish(false);
+                    if (video.readyState >= 2 && !video.ended && !video.seeking && seekComplete && dataReady) {
+                        finish(true);
+                    }
+                };
+                const handleDataReady = () => {
+                    if (video.readyState >= 2) dataReady = true;
+                    tryFinish();
+                };
+                const handleSeeked = () => {
+                    seekComplete = true;
+                    tryFinish();
+                };
+                const handleError = () => finish(false, new Error('Hero video could not be loaded'));
+                const cancel = () => finish(false);
+
+                this.videoReadyCancel = cancel;
+                video.addEventListener('loadeddata', handleDataReady);
+                video.addEventListener('canplay', handleDataReady);
+                video.addEventListener('seeked', handleSeeked);
+                video.addEventListener('error', handleError);
+                timeout = setTimeout(
+                    () => finish(false, new Error('Hero video readiness timed out')),
+                    this.videoReadyTimeout
+                );
+                tryFinish();
+            });
+        },
+        startVideo(video, index, playbackId) {
+            this.videoPlayFailed = false;
+            video.muted = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            video.loop = false;
+
+            const needsReload = video.readyState < 2
+                || video.ended
+                || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE;
+            const needsSeek = !needsReload && video.currentTime !== 0;
+            if (video.readyState > 0 && video.currentTime !== 0) video.currentTime = 0;
+
+            const ready = needsReload || needsSeek
+                ? this.waitForVideoReady(video, index, playbackId, needsSeek, needsReload)
+                : Promise.resolve(true);
+            if (needsReload) video.load();
+
+            this.scheduleVideoFallback(video, index, playbackId);
+            ready.then((canPlay) => {
+                if (!canPlay || this.videoPlayFailed || !this.isActivePlayback(index, playbackId)) return;
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => this.handleVideoFailure(index, playbackId));
+                }
+            }).catch(() => this.handleVideoFailure(index, playbackId));
+        },
+        handleVideoFailure(index, playbackId) {
+            if (this.videoPlayFailed || !this.isActivePlayback(index, playbackId)) return;
             this.videoPlayFailed = true;
             this.clearTimer();
             this.timer = setTimeout(() => {
                 this.timer = null;
-                this.advanceVideo(index);
+                if (this.isActivePlayback(index, playbackId)) this.advanceVideo(index);
             }, this.playFailureDelay);
         },
         runSlide() {
-            this.clearTimer();
+            this.stopSlideTasks();
+            const playbackId = this.playbackId;
 
             const slides = this.$el.querySelectorAll('[data-banner-slide]');
             slides.forEach((slide, idx) => {
@@ -88,23 +185,7 @@ treatment solutions in India.')
             const video = currentSlide ? currentSlide.querySelector('video') : null;
 
             if (video) {
-                const slideIndex = this.activeSlide;
-                this.videoPlayFailed = false;
-                video.muted = true;
-                video.autoplay = true;
-                video.playsInline = true;
-                video.loop = false;
-                if (video.readyState > 0) {
-                    video.currentTime = 0;
-                }
-                if (video.readyState === 0 || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-                    video.load();
-                }
-                this.scheduleVideoFallback(video, slideIndex);
-                const playPromise = video.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(() => this.handleVideoFailure(slideIndex));
-                }
+                this.startVideo(video, this.activeSlide, playbackId);
             } else if (this.total > 1) {
                 this.videoPlayFailed = false;
                 this.timer = setTimeout(() => {
@@ -126,11 +207,11 @@ treatment solutions in India.')
         @if(!empty($banner->image))
         @if($banner->type === 'video')
         <div class="absolute inset-0 overflow-hidden flex items-center justify-center bg-black">
-            <video src="{{ \App\Support\Media::url($banner->image) }}" autoplay muted playsinline
-                preload="{{ $index === 0 ? 'metadata' : 'none' }}" poster="{{ $videoPoster }}"
+            <video src="{{ \App\Support\Media::url($banner->image) }}" autoplay muted playsinline preload="auto"
+                poster="{{ $videoPoster }}"
                 @ended="advanceVideo({{ $index }})"
                 @loadedmetadata="handleVideoMetadata({{ $index }}, $event.target)"
-                x-on:error="handleVideoFailure({{ $index }})"
+                x-on:error="handleVideoFailure({{ $index }}, playbackId)"
                 class="w-full h-full object-cover opacity-55">
             </video>
         </div>
