@@ -31,4 +31,11 @@ mkdir -p \
     "$storage_path/framework/views" \
     "$storage_path/logs"
 
+export APP_CONFIG_CACHE="$storage_path/framework/cache/config.php"
+export APP_ROUTES_CACHE="$storage_path/framework/cache/routes-v7.php"
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
 exec "$@"

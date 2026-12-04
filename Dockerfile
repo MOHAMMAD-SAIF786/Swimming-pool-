@@ -53,13 +53,13 @@ RUN chmod +x /usr/local/bin/docker-entrypoint
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
-APP_MAINTENANCE_DRIVER=cache \
+APP_MAINTENANCE_DRIVER=file \
 APP_MAINTENANCE_STORE=database \
     DB_CONNECTION=pgsql \
     FILESYSTEM_DISK=s3 \
     PUBLIC_DISK_DRIVER=s3 \
     CACHE_STORE=database \
-    SESSION_DRIVER=database \
+    SESSION_DRIVER=cookie \
     QUEUE_CONNECTION=database \
     FILEBASE_REGION=auto \
     FILEBASE_ENDPOINT=https://s3.filebase.io \

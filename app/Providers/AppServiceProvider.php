@@ -40,9 +40,7 @@ class AppServiceProvider extends ServiceProvider
                 $footerProducts = $products
                     ? Product::query()->whereNull('parent_id')->latest()->take(6)->get()
                     : collect();
-                $footerServices = $services
-                    ? Service::query()->whereNull('parent_id')->latest()->take(6)->get()
-                    : collect();
+                $footerServices = $mainServices->sortByDesc('created_at')->take(6)->values();
 
                 if ($footerProducts->isEmpty() && $products) {
                     $footerProducts = Product::query()->latest()->take(6)->get();

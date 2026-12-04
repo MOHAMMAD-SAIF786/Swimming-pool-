@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Models\Product;
 use App\Models\Service;
 use App\Models\Setting;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class SiteViewDataCacheTest extends TestCase
@@ -44,5 +46,43 @@ class SiteViewDataCacheTest extends TestCase
 
             $this->assertFalse(Cache::has('site-view-data'));
         }
+    }
+
+    public function test_public_pages_run_only_their_required_queries_when_shared_data_is_warm(): void
+    {
+        config([
+            'app.maintenance.driver' => 'file',
+            'cache.default' => 'database',
+            'session.driver' => 'cookie',
+        ]);
+
+        Product::create([
+            'title' => 'Pool Pumps',
+            'name' => 'Pool Pump',
+            'slug' => 'pool-pump',
+            'description' => 'Pool pump description',
+            'image' => 'pool-pump.jpg',
+        ]);
+        Cache::forget('site-view-data');
+        app('siteViewData');
+
+        $queries = [];
+        DB::listen(function (QueryExecuted $query) use (&$queries): void {
+            $queries[] = $query->sql;
+        });
+
+        app()->forgetScopedInstances();
+        $this->get(route('about'))->assertOk();
+        $this->assertCount(4, $queries);
+
+        $queries = [];
+        app()->forgetScopedInstances();
+        $this->get(route('contact'))->assertOk();
+        $this->assertCount(2, $queries);
+
+        $queries = [];
+        app()->forgetScopedInstances();
+        $this->get(route('products.index'))->assertOk();
+        $this->assertCount(3, $queries);
     }
 }
