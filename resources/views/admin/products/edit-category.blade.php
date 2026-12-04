@@ -87,6 +87,7 @@
                                 @if($sub->image)
                                     <img src="{{ \App\Support\Media::url($sub->image) }}"
                                          alt="{{ $sub->display_title }}"
+                                         loading="lazy" decoding="async"
                                          class="w-16 h-14 object-cover rounded-lg border">
                                 @else
                                     <div class="w-16 h-14 bg-gray-100 rounded-lg flex items-center justify-center text-[11px] text-gray-400">

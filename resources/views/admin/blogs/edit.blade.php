@@ -25,7 +25,8 @@
                 @if($blog->image)
                     <div class="flex items-center gap-2">
                         <span class="text-xs text-gray-500">Current:</span>
-                        <img src="{{ \App\Support\Media::url($blog->image) }}" class="w-16 h-12 object-cover rounded-lg border">
+                        <img src="{{ \App\Support\Media::url($blog->image) }}"
+                            loading="lazy" decoding="async" class="w-16 h-12 object-cover rounded-lg border">
                     </div>
                 @endif
             </div>

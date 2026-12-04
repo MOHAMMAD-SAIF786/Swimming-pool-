@@ -18,7 +18,9 @@
             @forelse($products as $product)
             <a href="{{ route('products.show', $product->slug) }}" class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition group">
                 <div class="h-48 overflow-hidden bg-gray-100">
-                    <img src="{{ \App\Support\Media::url($product->image) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <img src="{{ \App\Support\Media::url($product->image) }}"
+                        loading="lazy" decoding="async"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </div>
                 <div class="p-5">
                     <span class="text-[10px] bg-blue-50 text-blue-600 font-bold px-2.5 py-1 rounded-full uppercase">

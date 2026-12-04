@@ -66,6 +66,7 @@
                         <img id="mainServiceImage"
                              src="{{ $mainImage }}"
                              alt="{{ $service->title }}"
+                             loading="eager" fetchpriority="high" decoding="async"
                              class="w-full h-full object-cover transition duration-200">
                     @else
                         <div class="w-full h-full flex items-center justify-center text-gray-400">
@@ -82,6 +83,7 @@
                                     class="service-thumb w-20 h-16 rounded-lg overflow-hidden border-2 p-0.5 bg-white transition cursor-pointer {{ $index === 0 ? 'border-sky-500 opacity-100' : 'border-gray-200 opacity-75 hover:opacity-100' }}">
                                 <img src="{{ $thumbUrl }}"
                                      alt="{{ $service->title }} thumbnail {{ $index + 1 }}"
+                                     loading="lazy" decoding="async"
                                      class="w-full h-full object-cover rounded-md">
                             </button>
                         @endforeach

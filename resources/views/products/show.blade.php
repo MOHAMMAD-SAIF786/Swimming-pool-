@@ -22,7 +22,9 @@
             <!-- Left Side: Main Image -->
             <div class="space-y-4">
                 <div class="w-full h-96 bg-gray-50 rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center">
-                    <img :src="activeImage" alt="{{ $productName }}" class="w-full h-full object-cover">
+                    <img src="{{ $mainImage }}" :src="activeImage" alt="{{ $productName }}"
+                        loading="eager" fetchpriority="high" decoding="async"
+                        class="w-full h-full object-cover">
                 </div>
             </div>
 
@@ -57,6 +59,7 @@
                             @if($child->image)
                                 <img src="{{ \App\Support\Media::url($child->image) }}"
                                      alt="{{ $childName }}"
+                                     loading="lazy" decoding="async"
                                      class="w-full h-44 object-cover">
                             @endif
                             <div class="p-4">

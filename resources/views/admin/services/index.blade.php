@@ -32,6 +32,7 @@
                             @if($service->image)
                                 <img src="{{ \App\Support\Media::url($service->image) }}"
                                      alt="{{ $service->title }}"
+                                     loading="lazy" decoding="async"
                                      class="w-20 h-16 object-cover rounded-lg border">
                             @else
                                 <div class="w-20 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-xs text-gray-400">

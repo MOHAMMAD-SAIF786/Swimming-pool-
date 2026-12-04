@@ -14,9 +14,13 @@
                 <!-- Thumbnail Box -->
                 <div class="relative w-full h-52 bg-gray-900 flex items-center justify-center overflow-hidden">
                     @if($video->thumbnail)
-                        <img src="{{ \App\Support\Media::url($video->thumbnail) }}" alt="{{ $video->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <img src="{{ \App\Support\Media::url($video->thumbnail) }}" alt="{{ $video->title }}"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     @else
-                        <img src="https://img.youtube.com/vi/{{ Str::afterLast($video->embed_url, '/') }}/hqdefault.jpg" alt="{{ $video->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <img src="https://img.youtube.com/vi/{{ Str::afterLast($video->embed_url, '/') }}/hqdefault.jpg" alt="{{ $video->title }}"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     @endif
                     
                     <!-- Play Button Overlay -->

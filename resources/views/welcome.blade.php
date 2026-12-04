@@ -5,6 +5,15 @@
 @section('meta_description', 'Leading manufacturer and supplier of swimming pool equipment, filtration plants, and water
 treatment solutions in India.')
 
+@section('head')
+    @if(isset($banners) && $banners->isNotEmpty())
+        @php($firstBanner = $banners->first())
+        @if($firstBanner->type !== 'video' && !empty($firstBanner->image))
+            <link rel="preload" as="image" href="{{ \App\Support\Media::url($firstBanner->image) }}" fetchpriority="high">
+        @endif
+    @endif
+@endsection
+
 @section('content')
 
 <!-- 1. Hero Banner Section -->
@@ -29,7 +38,9 @@ treatment solutions in India.')
                 const vid = slide.querySelector('video');
                 if (vid && idx !== this.activeSlide) {
                     vid.pause();
-                    vid.currentTime = 0;
+                    if (vid.readyState > 0) {
+                        vid.currentTime = 0;
+                    }
                 }
             });
 
@@ -38,7 +49,9 @@ treatment solutions in India.')
 
             if (video) {
                 video.loop = (this.total === 1);
-                video.currentTime = 0;
+                if (video.readyState > 0) {
+                    video.currentTime = 0;
+                }
                 const playPromise = video.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(() => {});
@@ -56,7 +69,8 @@ treatment solutions in India.')
         @if(!empty($banner->image))
         @if($banner->type === 'video')
         <div class="absolute inset-0 overflow-hidden flex items-center justify-center bg-black">
-            <video src="{{ \App\Support\Media::url($banner->image) }}" autoplay muted playsinline preload="auto"
+            <video src="{{ \App\Support\Media::url($banner->image) }}" muted playsinline
+                preload="{{ $index === 0 ? 'metadata' : 'none' }}"
                 @ended="if (total > 1 && activeSlide === {{ $index }}) nextSlide()"
                 class="w-full h-full object-cover opacity-55">
             </video>
@@ -121,6 +135,7 @@ $featuredServices = \App\Models\Service::whereNull('parent_id')
                 class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 block bg-gray-900">
                 @if($service->image)
                 <img src="{{ \App\Support\Media::url($service->image) }}" alt="{{ $service->title }}"
+                    loading="lazy" decoding="async"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 @else
                 <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
@@ -167,6 +182,7 @@ $query->selectRaw('MIN(id)')
                 class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 block bg-gray-900">
                 @if($product->image)
                 <img src="{{ \App\Support\Media::url($product->image) }}" alt="{{ $product->title }}"
+                    loading="lazy" decoding="async"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 @else
                 <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
@@ -201,7 +217,8 @@ $query->selectRaw('MIN(id)')
             <!-- Left Image (Dynamic from Admin) -->
             <div class="relative">
                 <img src="{{ !empty($about->image_top) ? \App\Support\Media::url($about->image_top) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
-                    alt="Swimming Pool Construction" class="rounded-2xl shadow-2xl w-full h-[400px] object-cover">
+                    alt="Swimming Pool Construction" loading="lazy" decoding="async"
+                    class="rounded-2xl shadow-2xl w-full h-[400px] object-cover">
 
                 <div
                     class="absolute -bottom-6 -right-6 bg-blue-600 text-white p-6 rounded-2xl shadow-xl hidden sm:block">

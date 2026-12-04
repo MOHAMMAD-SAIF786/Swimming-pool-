@@ -67,12 +67,14 @@
                     <tr>
                         <td class="p-4">
                             @if($banner->type == 'video')
-                                <video class="h-16 w-28 object-cover rounded shadow-sm" muted>
+                                <video class="h-16 w-28 object-cover rounded shadow-sm" muted preload="none">
                                     <source src="{{ \App\Support\Media::url($banner->image) }}" type="video/mp4">
                                 </video>
                                 <span class="text-[10px] bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded font-bold uppercase block mt-1">Video</span>
                             @else
-                                <img src="{{ \App\Support\Media::url($banner->image) }}" class="h-16 w-28 object-cover rounded shadow-sm">
+                                <img src="{{ \App\Support\Media::url($banner->image) }}"
+                                    loading="lazy" decoding="async"
+                                    class="h-16 w-28 object-cover rounded shadow-sm">
                                 <span class="text-[10px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded font-bold uppercase block mt-1">Image</span>
                             @endif
                         </td>

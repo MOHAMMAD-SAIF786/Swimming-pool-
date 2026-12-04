@@ -46,7 +46,8 @@
                     <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Website Logo</label>
                     <input type="file" name="logo" accept="image/*" class="w-full px-3 py-2 border rounded-lg text-sm bg-gray-50">
                     @if($setting->logo)
-                        <img src="{{ \App\Support\Media::url($setting->logo) }}" alt="Logo" class="h-10 mt-2 object-contain">
+                        <img src="{{ \App\Support\Media::url($setting->logo) }}" alt="Logo"
+                            loading="lazy" decoding="async" class="h-10 mt-2 object-contain">
                     @endif
                 </div>
 
@@ -54,7 +55,8 @@
                     <label class="block text-xs font-bold text-gray-600 uppercase mb-2">Favicon</label>
                     <input type="file" name="favicon" accept="image/*" class="w-full px-3 py-2 border rounded-lg text-sm bg-gray-50">
                     @if($setting->favicon)
-                        <img src="{{ \App\Support\Media::url($setting->favicon) }}" alt="Favicon" class="h-8 mt-2 object-contain">
+                        <img src="{{ \App\Support\Media::url($setting->favicon) }}" alt="Favicon"
+                            loading="lazy" decoding="async" class="h-8 mt-2 object-contain">
                     @endif
                 </div>
             </div>

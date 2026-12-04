@@ -10,6 +10,7 @@
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    @yield('head')
     <style>
         [x-cloak] {
             display: none !important;
@@ -314,6 +315,7 @@
             <div class="lg:col-span-2 space-y-4">
                 <a href="{{ $homeUrl }}" class="inline-flex items-center gap-3 group">
                     <img src="{{ $footerLogo }}" alt="{{ $siteTitle }}"
+                        loading="lazy" decoding="async"
                         class="h-11 w-auto max-w-[150px] object-contain rounded-md bg-white p-1">
                     <span class="text-white font-bold text-lg sm:text-xl group-hover:text-sky-400 transition">
                         {{ $siteTitle }}

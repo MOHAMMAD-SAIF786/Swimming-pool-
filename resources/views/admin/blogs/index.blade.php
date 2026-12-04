@@ -32,7 +32,8 @@
                     <td class="p-3">{{ $loop->iteration }}</td>
                     <td class="p-3">
                         @if($blog->image)
-                            <img src="{{ \App\Support\Media::url($blog->image) }}" class="w-12 h-10 object-cover rounded-lg">
+                            <img src="{{ \App\Support\Media::url($blog->image) }}"
+                                loading="lazy" decoding="async" class="w-12 h-10 object-cover rounded-lg">
                         @else
                             <span class="text-xs text-gray-400">No Image</span>
                         @endif

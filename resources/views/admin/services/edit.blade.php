@@ -94,6 +94,7 @@
                         @if($imgPath)
                             <img src="{{ \App\Support\Media::url($imgPath) }}"
                                  alt="{{ $slot['label'] }}"
+                                 loading="lazy" decoding="async"
                                  class="w-full h-28 object-cover rounded-lg border bg-white">
                         @else
                             <div class="w-full h-28 rounded-lg border border-dashed border-gray-300 flex items-center justify-center text-xs text-gray-400 bg-white">

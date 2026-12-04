@@ -55,8 +55,9 @@
             <!-- Left: Main Image + 3 Clickable Thumbnails -->
             <div class="lg:col-span-6 space-y-4">
                 <div class="w-full h-[380px] sm:h-[430px] bg-gray-50 rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center">
-                    <img :src="activeImage"
+                    <img src="{{ $mainImage }}" :src="activeImage"
                          alt="{{ $service->title }}"
+                         loading="eager" fetchpriority="high" decoding="async"
                          class="w-full h-full object-cover transition duration-200">
                 </div>
 
@@ -69,6 +70,7 @@
                                     class="w-24 h-16 rounded-lg overflow-hidden border bg-gray-50 transition cursor-pointer">
                                 <img src="{{ $thumbUrl }}"
                                      alt="{{ $service->title }} view"
+                                     loading="lazy" decoding="async"
                                      class="w-full h-full object-cover">
                             </button>
                         @endforeach

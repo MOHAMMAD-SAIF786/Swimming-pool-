@@ -19,7 +19,9 @@
         @forelse($galleries as $item)
         <div class="group relative bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer aspect-square"
              @click="activeImg = '{{ \App\Support\Media::url($item->image) }}'; openModal = true">
-            <img src="{{ \App\Support\Media::url($item->image) }}" alt="{{ $item->title ?? 'Gallery Image' }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <img src="{{ \App\Support\Media::url($item->image) }}" alt="{{ $item->title ?? 'Gallery Image' }}"
+                loading="lazy" decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             
             @if($item->title)
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white text-xs font-semibold translate-y-full group-hover:translate-y-0 transition duration-300">
@@ -49,7 +51,7 @@
                     class="absolute -top-10 right-0 text-white bg-gray-800 hover:bg-red-600 w-8 h-8 rounded-full flex items-center justify-center font-bold transition">
                 &times;
             </button>
-            <img :src="activeImg" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain">
+            <img :src="activeImg" decoding="async" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain">
         </div>
     </div>
 </section>
