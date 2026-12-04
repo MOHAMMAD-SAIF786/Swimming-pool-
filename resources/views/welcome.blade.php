@@ -22,13 +22,29 @@ treatment solutions in India.')
         activeSlide: 0,
         total: {{ count($banners) }},
         timer: null,
+        maxVideoDuration: 60000,
         nextSlide() {
             this.activeSlide = (this.activeSlide + 1) % this.total;
             this.$nextTick(() => this.runSlide());
         },
         goToSlide(index) {
+            if (index === this.activeSlide) return;
             this.activeSlide = index;
             this.$nextTick(() => this.runSlide());
+        },
+        advanceVideo(index) {
+            if (this.activeSlide === index) this.nextSlide();
+        },
+        scheduleVideoFallback(video, index) {
+            clearTimeout(this.timer);
+            const duration = Number.isFinite(video.duration) ? video.duration * 1000 : 0;
+            const delay = duration > 0
+                ? Math.min(Math.max(duration + 1500, 5000), this.maxVideoDuration)
+                : this.maxVideoDuration;
+            this.timer = setTimeout(() => this.advanceVideo(index), delay);
+        },
+        handleVideoMetadata(index, video) {
+            if (this.activeSlide === index) this.scheduleVideoFallback(video, index);
         },
         runSlide() {
             clearTimeout(this.timer);
@@ -48,13 +64,15 @@ treatment solutions in India.')
             const video = currentSlide ? currentSlide.querySelector('video') : null;
 
             if (video) {
-                video.loop = (this.total === 1);
+                const slideIndex = this.activeSlide;
+                video.loop = false;
                 if (video.readyState > 0) {
                     video.currentTime = 0;
                 }
+                this.scheduleVideoFallback(video, slideIndex);
                 const playPromise = video.play();
                 if (playPromise !== undefined) {
-                    playPromise.catch(() => {});
+                    playPromise.catch(() => this.advanceVideo(slideIndex));
                 }
             } else if (this.total > 1) {
                 this.timer = setTimeout(() => this.nextSlide(), 5000);
@@ -64,20 +82,29 @@ treatment solutions in India.')
 
     @foreach($banners as $index => $banner)
     <div data-banner-slide class="absolute inset-0 w-full h-full transition-opacity duration-1000"
-        x-show="activeSlide === {{ $index }}" x-cloak>
+        x-show="activeSlide === {{ $index }}" x-cloak
+        x-transition:enter="transition-opacity ease-in-out duration-700"
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-in-out duration-700"
+        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
 
         @if(!empty($banner->image))
         @if($banner->type === 'video')
         <div class="absolute inset-0 overflow-hidden flex items-center justify-center bg-black">
             <video src="{{ \App\Support\Media::url($banner->image) }}" muted playsinline
                 preload="{{ $index === 0 ? 'metadata' : 'none' }}"
-                @ended="if (total > 1 && activeSlide === {{ $index }}) nextSlide()"
+                @ended="advanceVideo({{ $index }})"
+                @loadedmetadata="handleVideoMetadata({{ $index }}, $event.target)"
+                x-on:error="advanceVideo({{ $index }})"
                 class="w-full h-full object-cover opacity-55">
             </video>
         </div>
         @else
-        <div class="absolute inset-0 bg-cover bg-center opacity-55"
-            style="background-image: url('{{ \App\Support\Media::url($banner->image) }}');"></div>
+        <img src="{{ \App\Support\Media::url($banner->image) }}"
+            alt="{{ $banner->title ?: 'Swimming pool banner' }}"
+            loading="{{ $index === 0 ? 'eager' : 'lazy' }}" decoding="async"
+            @if($index === 0) fetchpriority="high" @endif
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-55">
         @endif
         @endif
 

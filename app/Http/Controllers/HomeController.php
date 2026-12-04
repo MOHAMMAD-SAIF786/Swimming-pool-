@@ -14,7 +14,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $banners = Banner::orderBy('type', 'desc')->get();
+        $banners = Banner::orderBy('type', 'desc')->orderBy('id')->get();
         $about = AboutSection::first();
         $processes = WorkProcess::all();
 
