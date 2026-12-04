@@ -9,6 +9,7 @@ use App\Models\WorkProcess;
 use App\Models\Testimonial;
 use App\Models\ContactSetting;
 use App\Models\Inquiry;
+use App\Support\Media;
 
 class HomeController extends Controller
 {
@@ -20,10 +21,16 @@ class HomeController extends Controller
             ->orderBy('type', 'desc')
             ->orderBy('id')
             ->get();
+        $videoPosterBanner = $banners->first(
+            fn (Banner $banner): bool => $banner->type !== 'video' && !empty($banner->image)
+        );
+        $videoPoster = $videoPosterBanner
+            ? Media::url($videoPosterBanner->image)
+            : asset('images/ready-made-swimming-pool-logo.png');
         $about = AboutSection::first();
         $processes = WorkProcess::all();
 
-        return view('welcome', compact('banners', 'about', 'processes'));
+        return view('welcome', compact('banners', 'about', 'processes', 'videoPoster'));
     }
 
     public function about()

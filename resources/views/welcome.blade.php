@@ -23,12 +23,22 @@ treatment solutions in India.')
         total: {{ count($banners) }},
         timer: null,
         maxVideoDuration: 60000,
+        playFailureDelay: 1500,
+        videoPlayFailed: false,
+        clearTimer() {
+            if (this.timer !== null) {
+                clearTimeout(this.timer);
+                this.timer = null;
+            }
+        },
         nextSlide() {
+            this.clearTimer();
             this.activeSlide = (this.activeSlide + 1) % this.total;
             this.$nextTick(() => this.runSlide());
         },
         goToSlide(index) {
             if (index === this.activeSlide) return;
+            this.clearTimer();
             this.activeSlide = index;
             this.$nextTick(() => this.runSlide());
         },
@@ -36,18 +46,32 @@ treatment solutions in India.')
             if (this.activeSlide === index) this.nextSlide();
         },
         scheduleVideoFallback(video, index) {
-            clearTimeout(this.timer);
+            this.clearTimer();
             const duration = Number.isFinite(video.duration) ? video.duration * 1000 : 0;
             const delay = duration > 0
                 ? Math.min(Math.max(duration + 1500, 5000), this.maxVideoDuration)
                 : this.maxVideoDuration;
-            this.timer = setTimeout(() => this.advanceVideo(index), delay);
+            this.timer = setTimeout(() => {
+                this.timer = null;
+                this.advanceVideo(index);
+            }, delay);
         },
         handleVideoMetadata(index, video) {
-            if (this.activeSlide === index) this.scheduleVideoFallback(video, index);
+            if (this.activeSlide === index && !this.videoPlayFailed) {
+                this.scheduleVideoFallback(video, index);
+            }
+        },
+        handleVideoFailure(index) {
+            if (this.activeSlide !== index) return;
+            this.videoPlayFailed = true;
+            this.clearTimer();
+            this.timer = setTimeout(() => {
+                this.timer = null;
+                this.advanceVideo(index);
+            }, this.playFailureDelay);
         },
         runSlide() {
-            clearTimeout(this.timer);
+            this.clearTimer();
 
             const slides = this.$el.querySelectorAll('[data-banner-slide]');
             slides.forEach((slide, idx) => {
@@ -65,20 +89,31 @@ treatment solutions in India.')
 
             if (video) {
                 const slideIndex = this.activeSlide;
+                this.videoPlayFailed = false;
+                video.muted = true;
+                video.autoplay = true;
+                video.playsInline = true;
                 video.loop = false;
                 if (video.readyState > 0) {
                     video.currentTime = 0;
                 }
+                if (video.readyState === 0 || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                    video.load();
+                }
                 this.scheduleVideoFallback(video, slideIndex);
                 const playPromise = video.play();
                 if (playPromise !== undefined) {
-                    playPromise.catch(() => this.advanceVideo(slideIndex));
+                    playPromise.catch(() => this.handleVideoFailure(slideIndex));
                 }
             } else if (this.total > 1) {
-                this.timer = setTimeout(() => this.nextSlide(), 5000);
+                this.videoPlayFailed = false;
+                this.timer = setTimeout(() => {
+                    this.timer = null;
+                    this.nextSlide();
+                }, 5000);
             }
         }
-    }" x-init="runSlide()">
+    }" x-init="$nextTick(() => runSlide())">
 
     @foreach($banners as $index => $banner)
     <div data-banner-slide class="absolute inset-0 w-full h-full transition-opacity duration-1000"
@@ -91,11 +126,11 @@ treatment solutions in India.')
         @if(!empty($banner->image))
         @if($banner->type === 'video')
         <div class="absolute inset-0 overflow-hidden flex items-center justify-center bg-black">
-            <video src="{{ \App\Support\Media::url($banner->image) }}" muted playsinline
-                preload="{{ $index === 0 ? 'metadata' : 'none' }}"
+            <video src="{{ \App\Support\Media::url($banner->image) }}" autoplay muted playsinline
+                preload="{{ $index === 0 ? 'metadata' : 'none' }}" poster="{{ $videoPoster }}"
                 @ended="advanceVideo({{ $index }})"
                 @loadedmetadata="handleVideoMetadata({{ $index }}, $event.target)"
-                x-on:error="advanceVideo({{ $index }})"
+                x-on:error="handleVideoFailure({{ $index }})"
                 class="w-full h-full object-cover opacity-55">
             </video>
         </div>
