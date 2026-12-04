@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $siteSettings['meta_title'] ?? 'Gaurav International - Swimming Pool & Water Solutions' }}</title>
+    <title>@yield('title', $siteSettings['meta_title'] ?? 'Gaurav International - Swimming Pool & Water Solutions')</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Icons -->
@@ -26,9 +26,6 @@
 
     $homeUrl = url('/');
     $aboutUrl = \Illuminate\Support\Facades\Route::has('about') ? route('about') : url('/about');
-    $brochureUrl = \Illuminate\Support\Facades\Route::has('brochure.index')
-        ? route('brochure.index')
-        : (\Illuminate\Support\Facades\Route::has('brochure') ? route('brochure') : url('/brochure'));
     $galleryUrl = \Illuminate\Support\Facades\Route::has('gallery.index') ? route('gallery.index') : url('/gallery');
     $videosUrl = \Illuminate\Support\Facades\Route::has('videos.index') ? route('videos.index') : url('/videos');
     $blogsUrl = \Illuminate\Support\Facades\Route::has('blogs.index') ? route('blogs.index') : url('/blogs');
@@ -38,7 +35,6 @@
     $isAboutActive = request()->routeIs('about') || request()->is('about');
     $isProductsActive = request()->routeIs('products.*') || request()->is('products*');
     $isServicesActive = request()->routeIs('services.*') || request()->is('services*');
-    $isBrochureActive = request()->routeIs('brochure*') || request()->is('brochure*');
     $isGalleryActive = request()->routeIs('gallery.*') || request()->is('gallery*');
     $isVideosActive = request()->routeIs('videos.*') || request()->is('videos*');
     $isBlogsActive = request()->routeIs('blogs.*') || request()->is('blogs*');
@@ -162,8 +158,6 @@
                     </div>
                 </div>
 
-                <a href="{{ $brochureUrl }}"
-                    class="{{ $isBrochureActive ? 'text-blue-600' : 'hover:text-blue-600 transition' }}">Brochure</a>
                 <a href="{{ $galleryUrl }}"
                     class="{{ $isGalleryActive ? 'text-blue-600' : 'hover:text-blue-600 transition' }}">Gallery</a>
                 <a href="{{ $videosUrl }}"
@@ -249,8 +243,6 @@
                     </div>
                 </div>
 
-                <a href="{{ $brochureUrl }}"
-                    class="py-1 {{ $isBrochureActive ? 'text-blue-600 font-bold' : 'hover:text-blue-600' }}">Brochure</a>
                 <a href="{{ $galleryUrl }}"
                     class="py-1 {{ $isGalleryActive ? 'text-blue-600 font-bold' : 'hover:text-blue-600' }}">Gallery</a>
                 <a href="{{ $videosUrl }}"
@@ -374,14 +366,14 @@
                             </a>
                         </li>
                         <li>
-                            <a href="{{ \Illuminate\Support\Facades\Route::has('terms') ? route('terms') : url('/terms-and-conditions') }}"
+                            <a href="{{ route('terms.conditions') }}"
                                 class="hover:text-sky-400 transition flex items-center gap-2">
                                 <span class="text-sky-400">›</span>
                                 <span>Terms & Conditions</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ \Illuminate\Support\Facades\Route::has('privacy') ? route('privacy') : url('/privacy-policy') }}"
+                            <a href="{{ route('privacy.policy') }}"
                                 class="hover:text-sky-400 transition flex items-center gap-2">
                                 <span class="text-sky-400">›</span>
                                 <span>Privacy Policy</span>
@@ -415,10 +407,10 @@
             class="container mx-auto px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
             <p>&copy; {{ date('Y') }} {{ $siteTitle }}. All Rights Reserved.</p>
             <div class="flex items-center gap-4">
-                <a href="{{ \Illuminate\Support\Facades\Route::has('terms') ? route('terms') : url('/terms-and-conditions') }}"
+                <a href="{{ route('terms.conditions') }}"
                     class="hover:text-gray-300 transition">Terms & Conditions</a>
                 <span>•</span>
-                <a href="{{ \Illuminate\Support\Facades\Route::has('privacy') ? route('privacy') : url('/privacy-policy') }}"
+                <a href="{{ route('privacy.policy') }}"
                     class="hover:text-gray-300 transition">Privacy Policy</a>
             </div>
         </div>

@@ -27,6 +27,9 @@ Route::get('/contact-us', [HomeController::class, 'contact'])->name('contact');
 
 Route::post('/contact-us', [HomeController::class, 'storeInquiry'])->name('contact.store');
 
+Route::view('/terms-and-conditions', 'terms-and-conditions')->name('terms.conditions');
+Route::view('/privacy-policy', 'privacy-policy')->name('privacy.policy');
+
 Route::get('/blogs', [BlogController::class, 'index'])->name('blogs.index');
 
 Route::get('/blog-details/{slug}', [BlogController::class, 'show'])->name('blogs.show');
