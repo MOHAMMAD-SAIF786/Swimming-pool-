@@ -12,7 +12,7 @@ Add these in the Vercel project settings for Production and Preview. Keep all cr
 | `APP_DEBUG` | `false` |
 | `APP_MAINTENANCE_DRIVER` | `file` |
 | `APP_KEY` | Generate with `php artisan key:generate --show` |
-| `APP_URL` | Your deployed site URL |
+| `APP_URL` | The production site's canonical HTTPS URL; required for canonical tags and sitemap URLs. If omitted on Vercel, the config falls back to `VERCEL_PROJECT_PRODUCTION_URL`. |
 | `DB_CONNECTION` | `pgsql` |
 | `DB_URL` | Neon pooled connection URL (secret; use the `-pooler` endpoint) |
 | `DB_ENDPOINT` | Do not set for Vercel; the container uses TLS SNI. This is only for older local clients. |

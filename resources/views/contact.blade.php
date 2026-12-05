@@ -1,14 +1,17 @@
 @extends('layouts.app')
 
+@section('title', 'Contact Pool Builders in Ranchi | Gaurav International')
+@section('meta_description', 'Contact Gaurav International in Ranchi, Jharkhand for swimming pool construction, filtration, maintenance and water treatment services across Bihar.')
+
 @section('content')
 <section id="enquiry" class="py-16 px-6 bg-white scroll-mt-24">
     <div class="container mx-auto text-center mb-12">
         <span class="text-blue-600 font-bold text-xs uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">
             {{ $contact->badge ?? 'Get In Touch' }}
         </span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-[#0b2545] mt-3 mb-2">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-[#0b2545] mt-3 mb-2">
             {{ $contact->title ?? 'We Would Love To Hear From You' }}
-        </h2>
+        </h1>
         <p class="text-gray-600 text-sm max-w-xl mx-auto">
             {{ $contact->subtitle ?? 'Have a question about pool installation or water treatment? Reach out to us.' }}
         </p>
@@ -17,7 +20,7 @@
     <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         <!-- Left Side: Inquiry Input Fields Form -->
         <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 shadow-sm">
-            <h3 class="text-xl font-bold text-[#0b2545] mb-6">Send Us A Message</h3>
+            <h2 class="text-xl font-bold text-[#0b2545] mb-6">Send Us A Message</h2>
             
             @if(session('success'))
             <div class="bg-emerald-50 text-emerald-700 border border-emerald-200 p-3 rounded-lg mb-4 text-sm font-semibold">
@@ -54,7 +57,7 @@
         <!-- Right Side: Address, Email, Phone, Pin Code -->
         <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between">
             <div>
-                <h3 class="text-xl font-bold text-[#0b2545] mb-6">Contact Information</h3>
+                <h2 class="text-xl font-bold text-[#0b2545] mb-6">Contact Information</h2>
                 <div class="space-y-4 text-sm text-gray-700">
                     <!-- Office Address Box -->
                     <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
@@ -62,7 +65,7 @@
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-[#0b2545] text-sm">Office Address & Pin Code</h4>
+                            <h3 class="font-bold text-[#0b2545] text-sm">Office Address & Pin Code</h3>
                             <p class="text-gray-800 text-sm mt-1 leading-relaxed font-medium">
                                 {{ $contact->address ?? 'Office Address Here' }}<br>
                                 <span class="font-bold text-[#0b2545]">Pin Code:</span> {{ $contact->pin_code ?? 'XXXXXX' }}
@@ -76,7 +79,7 @@
                             <i class="fa-solid fa-phone"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-[#0b2545] text-sm">Phone Numbers</h4>
+                            <h3 class="font-bold text-[#0b2545] text-sm">Phone Numbers</h3>
                             <p class="text-gray-800 text-sm mt-1 font-medium">{{ $contact->phone_1 ?? '+91 9876543210' }}</p>
                             @if(!empty($contact->phone_2))
                                 <p class="text-gray-800 text-sm font-medium">{{ $contact->phone_2 }}</p>
@@ -90,7 +93,7 @@
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-[#0b2545] text-sm">Email Addresses</h4>
+                            <h3 class="font-bold text-[#0b2545] text-sm">Email Addresses</h3>
                             <p class="text-gray-800 text-sm mt-1 font-medium">{{ $contact->email_1 ?? 'info@example.com' }}</p>
                             @if(!empty($contact->email_2))
                                 <p class="text-gray-800 text-sm font-medium">{{ $contact->email_2 }}</p>

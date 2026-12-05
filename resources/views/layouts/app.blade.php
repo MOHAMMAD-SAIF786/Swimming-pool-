@@ -4,7 +4,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', $siteSettings['meta_title'] ?? 'Gaurav International - Swimming Pool & Water Solutions')</title>
+    @php
+        $seoBaseUrl = rtrim((string) config('app.url'), '/');
+        $seoTitle = trim($__env->yieldContent('title', $siteSettings['meta_title'] ?? 'Swimming Pool Builders in Ranchi | Gaurav International'));
+        $seoDescription = trim($__env->yieldContent('meta_description', 'Gaurav International provides swimming pool construction, equipment and water treatment services in Ranchi, Jharkhand and Bihar.'));
+        $seoCanonical = $seoBaseUrl . '/' . ltrim(request()->path(), '/');
+        $seoPageNumber = request()->query('page');
+        if (is_numeric($seoPageNumber) && (int) $seoPageNumber > 1) {
+            $seoCanonical .= '?page=' . (int) $seoPageNumber;
+        }
+        $seoImage = trim($__env->yieldContent('og_image', $seoBaseUrl . '/images/ready-made-swimming-pool-logo.png'));
+        if (!\Illuminate\Support\Str::startsWith($seoImage, ['http://', 'https://'])) {
+            $seoImage = $seoBaseUrl . '/' . ltrim($seoImage, '/');
+        }
+        $seoType = trim($__env->yieldContent('og_type', 'website'));
+        $seoSchema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'HomeAndConstructionBusiness',
+            'name' => !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Gaurav International',
+            'url' => $seoBaseUrl . '/',
+            'image' => $seoBaseUrl . '/images/ready-made-swimming-pool-logo.png',
+            'telephone' => $siteSettings['phone'] ?? null,
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Ranchi',
+                'addressRegion' => 'Jharkhand',
+                'addressCountry' => 'IN',
+            ],
+            'areaServed' => [
+                ['@type' => 'City', 'name' => 'Ranchi'],
+                ['@type' => 'AdministrativeArea', 'name' => 'Jharkhand'],
+                ['@type' => 'AdministrativeArea', 'name' => 'Bihar'],
+            ],
+        ], fn ($value) => $value !== null && $value !== '');
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ $seoCanonical }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta property="og:type" content="{{ $seoType }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
+    <script type="application/ld+json">
+        @json($seoSchema)
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Icons -->
@@ -19,7 +68,7 @@
 </head>
 
 @php
-    $siteTitle = $siteSettings['site_name'] ?? 'Gaurav International';
+    $siteTitle = !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Gaurav International';
     $headerLogo = !empty($siteSettings['logo'])
         ? \App\Support\Media::url($siteSettings['logo'])
         : asset('images/ready-made-swimming-pool-logo.png');
@@ -94,6 +143,8 @@
             <!-- Logo Section -->
             <a href="{{ $homeUrl }}" class="flex items-center shrink-0" aria-label="{{ $siteTitle }} home">
                 <img src="{{ $headerLogo }}" alt="{{ $siteTitle }}"
+                    loading="eager" decoding="async"
+                    width="210" height="56"
                     class="h-12 md:h-14 w-auto max-w-[180px] md:max-w-[210px] object-contain">
             </a>
 
@@ -113,7 +164,7 @@
                     <div x-show="open" @click.away="open = false" x-cloak
                         class="absolute left-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-50">
                         @foreach($navCategories as $cat)
-                        <a href="{{ route('products.category', urlencode($cat->title)) }}"
+                        <a href="{{ route('products.category', ['title' => $cat->title]) }}"
                             class="block px-4 py-2 text-xs text-gray-700 hover:bg-gray-100 hover:text-blue-600">
                             {{ $cat->title }}
                         </a>
@@ -261,7 +312,7 @@
     </main>
 
     @php
-    $siteTitle = $siteSettings['site_name'] ?? 'Ready Made Swimming Pool';
+    $siteTitle = !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Ready Made Swimming Pool';
     $footerLogo = !empty($siteSettings['logo'])
     ? \App\Support\Media::url($siteSettings['logo'])
     : asset('images/ready-made-swimming-pool-logo.png');
@@ -278,6 +329,7 @@
                 <a href="{{ $homeUrl }}" class="inline-flex items-center gap-3 group">
                     <img src="{{ $footerLogo }}" alt="{{ $siteTitle }}"
                         loading="lazy" decoding="async"
+                        width="150" height="44"
                         class="h-11 w-auto max-w-[150px] object-contain rounded-md bg-white p-1">
                     <span class="text-white font-bold text-lg sm:text-xl group-hover:text-sky-400 transition">
                         {{ $siteTitle }}
@@ -299,7 +351,7 @@
 
             <!-- Col 2: Dynamic Products -->
             <div>
-                <h3 class="text-white font-bold text-base mb-4">Products</h3>
+                <h2 class="text-white font-bold text-base mb-4">Products</h2>
                 <ul class="space-y-2.5 text-xs">
                     @forelse($footerProducts as $prod)
                     @php
@@ -321,7 +373,7 @@
 
             <!-- Col 3: Dynamic Services -->
             <div>
-                <h3 class="text-white font-bold text-base mb-4">Services</h3>
+                <h2 class="text-white font-bold text-base mb-4">Services</h2>
                 <ul class="space-y-2.5 text-xs">
                     @forelse($footerServices as $srv)
                     @php
@@ -344,7 +396,7 @@
             <!-- Col 4: Quick Links, Policies & Contact Info -->
             <div class="space-y-6">
                 <div>
-                    <h3 class="text-white font-bold text-base mb-3">Quick Links & Policies</h3>
+                    <h2 class="text-white font-bold text-base mb-3">Quick Links & Policies</h2>
                     <ul class="space-y-2 text-xs">
                         <li>
                             <a href="{{ $homeUrl }}" class="hover:text-sky-400 transition flex items-center gap-2">
@@ -383,7 +435,7 @@
                 </div>
 
                 <div>
-                    <h3 class="text-white font-bold text-base mb-3">Contact Info</h3>
+                    <h2 class="text-white font-bold text-base mb-3">Contact Info</h2>
                     <ul class="space-y-2.5 text-xs">
                         <li class="flex items-start gap-2">
                             <i class="fa-solid fa-location-dot text-sky-400 mt-0.5"></i>

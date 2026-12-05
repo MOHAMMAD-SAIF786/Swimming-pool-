@@ -60,5 +60,6 @@ class HeroBannerSequenceTest extends TestCase
         $this->assertStringContainsString("'loadeddata'", $html);
         $this->assertStringContainsString("'canplay'", $html);
         $this->assertStringContainsString('playFailureDelay: 1500', $html);
+        $this->assertSame(1, preg_match_all('/<h1\b/', $html));
     }
 }

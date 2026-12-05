@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'About Gaurav International | Pool Experts in Ranchi')
+@section('meta_description', 'Meet Gaurav International, swimming pool and water treatment specialists in Ranchi, Jharkhand, serving homes, hotels and projects across Bihar.')
+
 @section('content')
 
 <!-- Page Header (Only About Us) -->
@@ -48,16 +51,19 @@
             <!-- Top Full-Width Image -->
             <div class="w-full">
                 <img src="{{ !empty($about->image_top) ? \App\Support\Media::url($about->image_top) : 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1000&auto=format&fit=crop' }}"
-                    alt="Main Image" loading="eager" fetchpriority="high" decoding="async"
+                    alt="Swimming pool construction project" loading="eager" fetchpriority="high" decoding="async"
+                    width="1000" height="560"
                     class="rounded-xl shadow-lg w-full h-56 object-cover">
             </div>
             <!-- Bottom Two Half-Width Images -->
             <div class="grid grid-cols-2 gap-4">
                 <img src="{{ !empty($about->image_bottom_left) ? \App\Support\Media::url($about->image_bottom_left) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
-                    alt="Left Sub Image" loading="lazy" decoding="async"
+                    alt="Swimming pool design detail" loading="lazy" decoding="async"
+                    width="800" height="640"
                     class="rounded-xl shadow-md w-full h-40 object-cover">
                 <img src="{{ !empty($about->image_bottom_right) ? \App\Support\Media::url($about->image_bottom_right) : 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop' }}"
-                    alt="Right Sub Image" loading="lazy" decoding="async"
+                    alt="Swimming pool installation detail" loading="lazy" decoding="async"
+                    width="800" height="640"
                     class="rounded-xl shadow-md w-full h-40 object-cover">
             </div>
         </div>
@@ -117,7 +123,7 @@
                 </p>
             </div>
             <div>
-                <h4 class="font-bold text-[#0b2545] text-sm">{{ $item->name }}</h4>
+                <p class="font-bold text-[#0b2545] text-sm">{{ $item->name }}</p>
                 <span class="text-[10px] text-gray-500 uppercase tracking-widest">{{ $item->designation }}</span>
             </div>
         </div>
@@ -132,7 +138,7 @@
                 “The swimming pool setup was completed seamlessly. Top quality filtration units with low maintenance
                 requirements. Highly recommended!”
             </p>
-            <h4 class="font-bold text-[#0b2545] text-sm">Rajesh Sharma</h4>
+            <p class="font-bold text-[#0b2545] text-sm">Rajesh Sharma</p>
             <span class="text-[10px] text-gray-500 uppercase tracking-widest">Resort Owner</span>
         </div>
         @endforelse

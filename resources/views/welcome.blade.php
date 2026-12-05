@@ -1,13 +1,14 @@
 @extends('layouts.app')
 
 <!-- Meta tags for SEO -->
-@section('title', 'Swimming Pool Construction & Water Treatment Solutions - Gaurav International')
-@section('meta_description', 'Leading manufacturer and supplier of swimming pool equipment, filtration plants, and water
-treatment solutions in India.')
+@section('title', 'Swimming Pool Builders in Ranchi | Gaurav International')
+@section('meta_description', 'Leading swimming pool builders in Ranchi, Jharkhand, delivering pool construction, filtration systems and water treatment solutions across Bihar and India.')
 
 @section('head')
     @if(isset($banners) && $banners->isNotEmpty())
-        @php($firstBanner = $banners->first())
+        @php
+            $firstBanner = $banners->first();
+        @endphp
         @if($firstBanner->type !== 'video' && !empty($firstBanner->image))
             <link rel="preload" as="image" href="{{ \App\Support\Media::url($firstBanner->image) }}" fetchpriority="high">
         @endif
@@ -220,6 +221,7 @@ treatment solutions in India.')
             alt="{{ $banner->title ?: 'Swimming pool banner' }}"
             loading="{{ $index === 0 ? 'eager' : 'lazy' }}" decoding="async"
             @if($index === 0) fetchpriority="high" @endif
+            width="1920" height="1080"
             class="absolute inset-0 w-full h-full object-cover object-center opacity-55">
         @endif
         @endif
@@ -235,10 +237,15 @@ treatment solutions in India.')
             @endif
 
             @if(!empty($banner->title))
-            <h1
-                class="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-snug max-w-4xl mx-auto mb-4 text-white/95">
-                {{ $banner->title }}
-            </h1>
+                @if($index === $primaryHeadingIndex)
+                    <h1 class="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-snug max-w-4xl mx-auto mb-4 text-white/95">
+                        {{ $banner->title }}
+                    </h1>
+                @else
+                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-snug max-w-4xl mx-auto mb-4 text-white/95">
+                        {{ $banner->title }}
+                    </h2>
+                @endif
             @endif
 
             @if(!empty($banner->description))
@@ -260,6 +267,15 @@ treatment solutions in India.')
     </div>
     @endif
 </section>
+@if($primaryHeadingIndex === false)
+<section class="bg-[#0b2545] text-white py-10 px-6 text-center">
+    <h1 class="text-3xl md:text-4xl font-bold">Swimming Pool Construction in Ranchi</h1>
+</section>
+@endif
+@else
+<section class="bg-[#0b2545] text-white py-10 px-6 text-center">
+    <h1 class="text-3xl md:text-4xl font-bold">Swimming Pool Construction in Ranchi</h1>
+</section>
 @endif
 
 @if($featuredServices->count() > 0)
@@ -272,6 +288,7 @@ treatment solutions in India.')
                 @if($service->image)
                 <img src="{{ \App\Support\Media::url($service->image) }}" alt="{{ $service->title }}"
                     loading="lazy" decoding="async"
+                    width="720" height="480"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 @else
                 <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
@@ -284,9 +301,9 @@ treatment solutions in India.')
 
                 <!-- Title & Short Description -->
                 <div class="absolute inset-x-0 bottom-0 p-5 text-white">
-                    <h3 class="text-lg md:text-xl font-bold leading-snug group-hover:text-sky-300 transition-colors">
+                    <h2 class="text-lg md:text-xl font-bold leading-snug group-hover:text-sky-300 transition-colors">
                         {{ $service->title }}
-                    </h3>
+                    </h2>
                     @if($service->description)
                     <p class="mt-1.5 text-xs md:text-sm text-gray-200 line-clamp-2 leading-relaxed">
                         {{ \Illuminate\Support\Str::limit(strip_tags($service->description), 115) }}
@@ -305,11 +322,12 @@ treatment solutions in India.')
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($featuredProducts as $product)
-            <a href="{{ url('/products/category/' . urlencode($product->title)) }}"
+            <a href="{{ route('products.category', ['title' => $product->title]) }}"
                 class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 block bg-gray-900">
                 @if($product->image)
                 <img src="{{ \App\Support\Media::url($product->image) }}" alt="{{ $product->title }}"
                     loading="lazy" decoding="async"
+                    width="720" height="480"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 @else
                 <div class="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-sm">
@@ -320,9 +338,9 @@ treatment solutions in India.')
                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
 
                 <div class="absolute inset-x-0 bottom-0 p-5 text-white">
-                    <h3 class="text-lg md:text-xl font-bold leading-snug group-hover:text-sky-300 transition-colors">
+                    <h2 class="text-lg md:text-xl font-bold leading-snug group-hover:text-sky-300 transition-colors">
                         {{ $product->title }}
-                    </h3>
+                    </h2>
                     @if($product->description)
                     <p class="mt-1.5 text-xs md:text-sm text-gray-200 line-clamp-2 leading-relaxed">
                         {{ \Illuminate\Support\Str::limit(strip_tags($product->description), 115) }}
@@ -345,6 +363,7 @@ treatment solutions in India.')
             <div class="relative">
                 <img src="{{ !empty($about->image_top) ? \App\Support\Media::url($about->image_top) : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop' }}"
                     alt="Swimming Pool Construction" loading="lazy" decoding="async"
+                    width="800" height="560"
                     class="rounded-2xl shadow-2xl w-full h-[400px] object-cover">
 
                 <div

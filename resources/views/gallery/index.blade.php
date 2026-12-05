@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'Swimming Pool Project Gallery | Gaurav International')
+@section('meta_description', 'View swimming pool construction projects, installations and water features completed by Gaurav International in Ranchi, Jharkhand and Bihar.')
+
 @section('content')
 <!-- Header Banner -->
 <section class="bg-[#0b2545] py-16 text-center text-white">
@@ -19,8 +22,9 @@
         @forelse($galleries as $item)
         <div class="group relative bg-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer aspect-square"
              @click="activeImg = '{{ \App\Support\Media::url($item->image) }}'; openModal = true">
-            <img src="{{ \App\Support\Media::url($item->image) }}" alt="{{ $item->title ?? 'Gallery Image' }}"
+            <img src="{{ \App\Support\Media::url($item->image) }}" alt="{{ $item->title ?: 'Swimming pool project gallery image' }}"
                 loading="lazy" decoding="async"
+                width="640" height="640"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             
             @if($item->title)
@@ -51,7 +55,7 @@
                     class="absolute -top-10 right-0 text-white bg-gray-800 hover:bg-red-600 w-8 h-8 rounded-full flex items-center justify-center font-bold transition">
                 &times;
             </button>
-            <img :src="activeImg" decoding="async" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain">
+            <img :src="activeImg" alt="Expanded swimming pool project gallery image" loading="lazy" decoding="async" width="1200" height="800" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain">
         </div>
     </div>
 </section>

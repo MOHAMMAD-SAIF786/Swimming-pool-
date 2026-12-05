@@ -1,5 +1,15 @@
 @extends('layouts.app')
 
+@php
+    $serviceSeoTitle = \App\Support\SeoMetadata::title($service->title, ' | Pool Services in Ranchi');
+    $serviceSeoDescription = \App\Support\SeoMetadata::description(
+        'Service: ' . $service->title . '. ' . $service->description,
+        'Explore swimming pool services from Gaurav International in Ranchi, Jharkhand.'
+    );
+@endphp
+@section('title', $serviceSeoTitle)
+@section('meta_description', $serviceSeoDescription)
+
 @section('content')
 @php
     $galleryUrls = collect();
@@ -67,6 +77,7 @@
                              src="{{ $mainImage }}"
                              alt="{{ $service->title }}"
                              loading="eager" fetchpriority="high" decoding="async"
+                             width="900" height="600"
                              class="w-full h-full object-cover transition duration-200">
                     @else
                         <div class="w-full h-full flex items-center justify-center text-gray-400">
@@ -84,6 +95,7 @@
                                 <img src="{{ $thumbUrl }}"
                                      alt="{{ $service->title }} thumbnail {{ $index + 1 }}"
                                      loading="lazy" decoding="async"
+                                     width="192" height="128"
                                      class="w-full h-full object-cover rounded-md">
                             </button>
                         @endforeach

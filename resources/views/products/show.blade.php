@@ -1,5 +1,16 @@
 @extends('layouts.app')
 
+@php
+    $productSeoName = $product->name ?? \Illuminate\Support\Str::title(str_replace('-', ' ', $product->slug));
+    $productSeoTitle = \App\Support\SeoMetadata::title($productSeoName, ' | Pool Products in Ranchi');
+    $productSeoDescription = \App\Support\SeoMetadata::description(
+        $productSeoName . '. ' . $product->description,
+        'Explore swimming pool products from Gaurav International in Ranchi, Jharkhand.'
+    );
+@endphp
+@section('title', $productSeoTitle)
+@section('meta_description', $productSeoDescription)
+
 @section('content')
 @php
     $mainImage = $product->image ? \App\Support\Media::url($product->image) : asset('images/placeholder.png');
@@ -24,6 +35,7 @@
                 <div class="w-full h-96 bg-gray-50 rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center">
                     <img src="{{ $mainImage }}" :src="activeImage" alt="{{ $productName }}"
                         loading="eager" fetchpriority="high" decoding="async"
+                        width="800" height="600"
                         class="w-full h-full object-cover">
                 </div>
             </div>
@@ -60,6 +72,7 @@
                                 <img src="{{ \App\Support\Media::url($child->image) }}"
                                      alt="{{ $childName }}"
                                      loading="lazy" decoding="async"
+                                     width="640" height="440"
                                      class="w-full h-44 object-cover">
                             @endif
                             <div class="p-4">

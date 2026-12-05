@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'Swimming Pool Guides & News | Gaurav International')
+@section('meta_description', 'Read practical swimming pool construction, equipment and water treatment guides from Gaurav International in Ranchi, Jharkhand and Bihar.')
+
 @section('content')
 <!-- Header Banner -->
 <section class="bg-[#0b2545] py-16 text-center text-white">
@@ -21,7 +24,7 @@
             <div>
                 @if($blog->image)
                     <img src="{{ \App\Support\Media::url($blog->image) }}" alt="{{ $blog->title }}"
-                        loading="lazy" decoding="async" class="w-full h-52 object-cover">
+                        loading="lazy" decoding="async" width="800" height="520" class="w-full h-52 object-cover">
                 @else
                     <div class="w-full h-52 bg-gray-100 flex items-center justify-center text-gray-400">No Image</div>
                 @endif
@@ -29,9 +32,9 @@
                     <span class="text-xs text-gray-400 font-semibold block mb-1">
                         {{ $blog->published_date ? \Carbon\Carbon::parse($blog->published_date)->format('M d Y') : $blog->created_at->format('M d Y') }}
                     </span>
-                    <h3 class="text-lg font-bold text-[#0b2545] mb-2 hover:text-blue-600 transition">
+                    <h2 class="text-lg font-bold text-[#0b2545] mb-2 hover:text-blue-600 transition">
                         <a href="{{ route('blogs.show', $blog->slug) }}">{{ $blog->title }}</a>
-                    </h3>
+                    </h2>
                     <p class="text-gray-600 text-xs leading-relaxed line-clamp-3">
                         {{ $blog->excerpt }}
                     </p>

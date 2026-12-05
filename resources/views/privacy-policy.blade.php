@@ -1,10 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Privacy Policy | Ready Made Swimming Pool in Ranchi')
-
-@section('head')
-    <meta name="description" content="Learn how Ready Made Swimming Pool in Ranchi collects, uses, protects and manages customer inquiry and quotation information.">
-@endsection
+@section('title', 'Privacy Policy | Gaurav International in Ranchi, India')
+@section('meta_description', 'Learn how Gaurav International in Ranchi collects, uses and protects customer information shared for swimming pool inquiries and quotations across Bihar.')
 
 @section('content')
 <section class="bg-gradient-to-br from-[#0b2545] via-[#103c68] to-[#0b2545] text-white">

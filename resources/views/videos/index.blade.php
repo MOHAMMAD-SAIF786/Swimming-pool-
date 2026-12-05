@@ -1,9 +1,12 @@
 @extends('layouts.app')
 
+@section('title', 'Swimming Pool Videos | Gaurav International Ranchi')
+@section('meta_description', 'Watch swimming pool construction, equipment and water treatment videos from Gaurav International, serving Ranchi, Jharkhand and Bihar.')
+
 @section('content')
 <div class="bg-gray-100 min-h-screen py-10" x-data="{ openModal: false, activeVideoUrl: '' }">
     <div class="container mx-auto px-6">
-        <h2 class="text-3xl font-bold text-[#0b2545] mb-2 text-center">Videos</h2>
+        <h1 class="text-3xl font-bold text-[#0b2545] mb-2 text-center">Videos</h1>
         <p class="text-sm text-gray-600 text-center mb-8">Home / Videos</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -14,12 +17,14 @@
                 <!-- Thumbnail Box -->
                 <div class="relative w-full h-52 bg-gray-900 flex items-center justify-center overflow-hidden">
                     @if($video->thumbnail)
-                        <img src="{{ \App\Support\Media::url($video->thumbnail) }}" alt="{{ $video->title }}"
+                        <img src="{{ \App\Support\Media::url($video->thumbnail) }}" alt="{{ $video->title ?: 'Swimming pool video' }}"
                             loading="lazy" decoding="async"
+                            width="640" height="360"
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     @else
-                        <img src="https://img.youtube.com/vi/{{ Str::afterLast($video->embed_url, '/') }}/hqdefault.jpg" alt="{{ $video->title }}"
+                        <img src="https://img.youtube.com/vi/{{ Str::afterLast($video->embed_url, '/') }}/hqdefault.jpg" alt="{{ $video->title ?: 'Swimming pool video' }}"
                             loading="lazy" decoding="async"
+                            width="640" height="360"
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     @endif
                     
@@ -31,7 +36,7 @@
 
                 <!-- Title Box -->
                 <div class="p-4">
-                    <h3 class="text-sm font-bold text-gray-800 group-hover:text-blue-600 transition">{{ $video->title }}</h3>
+                    <h2 class="text-sm font-bold text-gray-800 group-hover:text-blue-600 transition">{{ $video->title }}</h2>
                 </div>
             </div>
             @empty

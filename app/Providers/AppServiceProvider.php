@@ -4,8 +4,11 @@ namespace App\Providers;
 
 use App\Database\Connectors\NeonPostgresConnector;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Service;
+use App\Models\Blog;
 use App\Models\Setting;
+use App\Support\SeoMetadata;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
@@ -81,6 +84,14 @@ class AppServiceProvider extends ServiceProvider
         foreach ([Setting::class, Product::class, Service::class] as $model) {
             $model::saved($forgetSiteViewData);
             $model::deleted($forgetSiteViewData);
+        }
+
+        $forgetSitemap = static function (): void {
+            Cache::forget(SeoMetadata::sitemapCacheKey());
+        };
+        foreach ([Blog::class, Product::class, ProductCategory::class, Service::class] as $model) {
+            $model::saved($forgetSitemap);
+            $model::deleted($forgetSitemap);
         }
 
         View::composer(['layouts.app', 'welcome'], function ($view) {

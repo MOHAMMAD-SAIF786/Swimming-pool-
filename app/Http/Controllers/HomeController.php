@@ -27,10 +27,11 @@ class HomeController extends Controller
         $videoPoster = $videoPosterBanner
             ? Media::url($videoPosterBanner->image)
             : asset('images/ready-made-swimming-pool-logo.png');
+        $primaryHeadingIndex = $banners->search(fn (Banner $banner): bool => !empty($banner->title));
         $about = AboutSection::first();
         $processes = WorkProcess::all();
 
-        return view('welcome', compact('banners', 'about', 'processes', 'videoPoster'));
+        return view('welcome', compact('banners', 'about', 'processes', 'videoPoster', 'primaryHeadingIndex'));
     }
 
     public function about()
