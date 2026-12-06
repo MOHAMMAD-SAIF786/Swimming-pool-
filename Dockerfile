@@ -40,6 +40,7 @@ COPY . .
 COPY --from=assets /app/public/build ./public/build
 
 RUN mkdir -p bootstrap/cache storage/framework/views \
+    && rm -f bootstrap/cache/*.php \
     && composer dump-autoload --no-dev --no-interaction --optimize \
     && php artisan route:cache \
     && php artisan view:cache \
