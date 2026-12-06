@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Terms & Conditions | Gaurav International in Ranchi')
-@section('meta_description', 'Review terms for pool construction, installation, equipment supply and maintenance by Gaurav International in Ranchi, Jharkhand, serving customers across Bihar.')
+@section('title', 'Terms & Conditions | Ready Made Swimming Pool in Ranchi')
+@section('meta_description', 'Review terms for pool design, supply, installation and maintenance from Ready Made Swimming Pool in Ranchi, Jharkhand and Bihar. Contact us today.')
 
 @section('content')
 <section class="bg-gradient-to-br from-[#0b2545] via-[#103c68] to-[#0b2545] text-white">

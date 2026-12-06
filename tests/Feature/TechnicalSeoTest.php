@@ -142,6 +142,7 @@ class TechnicalSeoTest extends TestCase
             $this->assertLessThanOrEqual(160, mb_strlen(html_entity_decode($descriptionMatches[1])));
             $this->assertSame('https://www.example.test' . ($path === '/' ? '/' : $path), html_entity_decode($canonicalMatches[1] ?? ''));
             $this->assertSame(1, substr_count($html, 'rel="canonical"'));
+            $this->assertMatchesRegularExpression('/<link rel="icon" href="[^"]*\/favicon\.ico" sizes="any">/', $html);
             $this->assertSame(1, substr_count($html, '<h1'));
             $this->assertStringContainsString('property="og:title"', $html);
             $this->assertStringContainsString('property="og:description"', $html);

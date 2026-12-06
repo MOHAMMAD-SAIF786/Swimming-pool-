@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Privacy Policy | Gaurav International in Ranchi, India')
-@section('meta_description', 'Learn how Gaurav International in Ranchi collects, uses and protects customer information shared for swimming pool inquiries and quotations across Bihar.')
+@section('title', 'Privacy Policy | Ready Made Swimming Pool in Jharkhand')
+@section('meta_description', 'Learn how Ready Made Swimming Pool handles personal information submitted for pool inquiries, quotations and services in Ranchi, Jharkhand and Bihar.')
 
 @section('content')
 <section class="bg-gradient-to-br from-[#0b2545] via-[#103c68] to-[#0b2545] text-white">

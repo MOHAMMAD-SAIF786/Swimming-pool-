@@ -2,10 +2,10 @@
 
 @php
     $productSeoName = $product->name ?? \Illuminate\Support\Str::title(str_replace('-', ' ', $product->slug));
-    $productSeoTitle = \App\Support\SeoMetadata::title($productSeoName, ' | Pool Products in Ranchi');
+    $productSeoTitle = \App\Support\SeoMetadata::title($productSeoName, ' | Ready Made Swimming Pool');
     $productSeoDescription = \App\Support\SeoMetadata::description(
         $productSeoName . '. ' . $product->description,
-        'Explore swimming pool products from Gaurav International in Ranchi, Jharkhand.'
+        'Explore swimming pool products and supplies from Ready Made Swimming Pool in Ranchi, Jharkhand.'
     );
 @endphp
 @section('title', $productSeoTitle)

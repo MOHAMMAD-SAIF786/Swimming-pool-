@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 <!-- Meta tags for SEO -->
-@section('title', 'Swimming Pool Builders in Ranchi | Gaurav International')
-@section('meta_description', 'Leading swimming pool builders in Ranchi, Jharkhand, delivering pool construction, filtration systems and water treatment solutions across Bihar and India.')
+@section('title', 'Swimming Pool Contractor in Ranchi | Ready Made Swimming Pool')
+@section('meta_description', 'Ready Made Swimming Pool builds FRP, fiberglass, above-ground, rooftop and custom inground pools, serving Ranchi, Jharkhand and Bihar.')
 
 @section('head')
     @if(isset($banners) && $banners->isNotEmpty())

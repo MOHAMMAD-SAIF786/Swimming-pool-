@@ -2,10 +2,10 @@
 
 @php
     $categoryTitle = $category->title ?? $decodedTitle;
-    $categorySeoTitle = \App\Support\SeoMetadata::title($categoryTitle, ' | Pool Products in Ranchi');
+    $categorySeoTitle = \App\Support\SeoMetadata::title($categoryTitle, ' | Ready Made Swimming Pool');
     $categorySeoDescription = \App\Support\SeoMetadata::description(
         $categoryTitle . '. ' . ($category->description ?? ''),
-        'Explore swimming pool products and equipment in this category from Gaurav International.'
+        'Explore pool products and equipment from Ready Made Swimming Pool, serving Ranchi, Jharkhand and Bihar.'
     );
 @endphp
 @section('title', $categorySeoTitle)

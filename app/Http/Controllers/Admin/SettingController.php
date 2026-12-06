@@ -13,8 +13,8 @@ class SettingController extends Controller
     public function index()
     {
         $setting = Setting::first() ?? Setting::create([
-            'site_name' => 'Swimming Pool & Water Solutions',
-            'meta_title' => 'Swimming Pool Construction & Maintenance',
+            'site_name' => 'Ready Made Swimming Pool',
+            'meta_title' => 'Ready Made Swimming Pool | Pool Contractor in Ranchi',
             'phone' => '+91 98765 43210',
             'email' => 'info@swimmingpool.com',
             'address' => 'Ranchi, India',

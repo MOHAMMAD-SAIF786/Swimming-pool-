@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Swimming Pool Products in Ranchi | Gaurav International')
-@section('meta_description', 'Explore swimming pool pumps, filters, fittings and equipment from Gaurav International in Ranchi, serving residential and commercial projects across Bihar.')
+@section('title', 'Swimming Pool Products in Ranchi | Ready Made Swimming Pool')
+@section('meta_description', 'Browse pool pumps, filters, fittings and supplies from Ready Made Swimming Pool for projects in Ranchi, Jharkhand and Bihar for your pool project.')
 
 @section('content')
 <div class="bg-gray-100 min-h-screen py-10">

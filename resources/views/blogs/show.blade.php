@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @php
-    $blogSeoTitle = \App\Support\SeoMetadata::title($blog->title, ' | Pool Guides in Ranchi');
+    $blogSeoTitle = \App\Support\SeoMetadata::title($blog->title, ' | Ready Made Swimming Pool');
     $blogSeoDescription = \App\Support\SeoMetadata::description(
         $blog->title . '. ' . ($blog->excerpt ?: ''),
-        'Read swimming pool construction and water treatment guidance from Gaurav International in Ranchi.'
+        'Read pool construction, filtration and maintenance guidance from Ready Made Swimming Pool in Ranchi, Jharkhand.'
     );
 @endphp
 @section('title', $blogSeoTitle)

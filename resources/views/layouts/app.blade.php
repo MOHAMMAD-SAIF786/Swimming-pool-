@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     @php
         $seoBaseUrl = rtrim((string) config('app.url'), '/');
-        $seoTitle = trim($__env->yieldContent('title', $siteSettings['meta_title'] ?? 'Swimming Pool Builders in Ranchi | Gaurav International'));
-        $seoDescription = trim($__env->yieldContent('meta_description', 'Gaurav International provides swimming pool construction, equipment and water treatment services in Ranchi, Jharkhand and Bihar.'));
+        $seoTitle = trim($__env->yieldContent('title', $siteSettings['meta_title'] ?? 'Ready Made Swimming Pool | Pool Contractor in Ranchi'));
+        $seoDescription = trim($__env->yieldContent('meta_description', 'Ready Made Swimming Pool builds FRP, fiberglass, rooftop, above-ground and custom inground pools in Ranchi, Jharkhand and Bihar.'));
         $seoCanonical = $seoBaseUrl . '/' . ltrim(request()->path(), '/');
         $seoPageNumber = request()->query('page');
         if (is_numeric($seoPageNumber) && (int) $seoPageNumber > 1) {
@@ -21,7 +22,7 @@
         $seoSchema = array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'HomeAndConstructionBusiness',
-            'name' => !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Gaurav International',
+            'name' => !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Ready Made Swimming Pool',
             'url' => $seoBaseUrl . '/',
             'image' => $seoBaseUrl . '/images/ready-made-swimming-pool-logo.png',
             'telephone' => $siteSettings['phone'] ?? null,
@@ -68,7 +69,7 @@
 </head>
 
 @php
-    $siteTitle = !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Gaurav International';
+    $siteTitle = !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Ready Made Swimming Pool';
     $headerLogo = !empty($siteSettings['logo'])
         ? \App\Support\Media::url($siteSettings['logo'])
         : asset('images/ready-made-swimming-pool-logo.png');

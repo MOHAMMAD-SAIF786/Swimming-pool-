@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Swimming Pool Videos | Gaurav International Ranchi')
-@section('meta_description', 'Watch swimming pool construction, equipment and water treatment videos from Gaurav International, serving Ranchi, Jharkhand and Bihar.')
+@section('title', 'Swimming Pool Videos in Ranchi | Ready Made Swimming Pool')
+@section('meta_description', 'Watch pool construction, installation and maintenance videos from Ready Made Swimming Pool, serving Ranchi, Jharkhand and Bihar and learn about pool care.')
 
 @section('content')
 <div class="bg-gray-100 min-h-screen py-10" x-data="{ openModal: false, activeVideoUrl: '' }">

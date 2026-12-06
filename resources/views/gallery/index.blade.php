@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Swimming Pool Project Gallery | Gaurav International')
-@section('meta_description', 'View swimming pool construction projects, installations and water features completed by Gaurav International in Ranchi, Jharkhand and Bihar.')
+@section('title', 'Swimming Pool Projects in Ranchi | Ready Made Swimming Pool')
+@section('meta_description', 'Explore FRP, fiberglass, rooftop, above-ground and custom inground pool projects by Ready Made Swimming Pool across Ranchi, Jharkhand and Bihar.')
 
 @section('content')
 <!-- Header Banner -->

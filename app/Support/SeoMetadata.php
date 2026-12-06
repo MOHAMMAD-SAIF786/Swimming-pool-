@@ -30,7 +30,7 @@ class SeoMetadata
         $description = $description !== '' ? $description : $fallback;
 
         if (Str::length($description) < 130) {
-            $description .= ' Serving Ranchi, Jharkhand and Bihar. Contact Gaurav International for swimming pool project details.';
+            $description .= ' Serving Ranchi, Jharkhand and Bihar. Contact Ready Made Swimming Pool for project details.';
         }
 
         if (Str::length($description) < 130) {

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Swimming Pool Guides & News | Gaurav International')
-@section('meta_description', 'Read practical swimming pool construction, equipment and water treatment guides from Gaurav International in Ranchi, Jharkhand and Bihar.')
+@section('title', 'Swimming Pool Guides in Ranchi | Ready Made Swimming Pool')
+@section('meta_description', 'Pool construction, filtration, maintenance and design advice from Ready Made Swimming Pool, serving Ranchi, Jharkhand and Bihar for your next project.')
 
 @section('content')
 <!-- Header Banner -->

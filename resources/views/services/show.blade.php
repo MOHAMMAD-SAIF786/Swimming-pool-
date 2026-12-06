@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @php
-    $serviceSeoTitle = \App\Support\SeoMetadata::title($service->title, ' | Pool Services in Ranchi');
+    $serviceSeoTitle = \App\Support\SeoMetadata::title($service->title, ' | Ready Made Swimming Pool');
     $serviceSeoDescription = \App\Support\SeoMetadata::description(
         'Service: ' . $service->title . '. ' . $service->description,
-        'Explore swimming pool services from Gaurav International in Ranchi, Jharkhand.'
+        'Explore pool design, installation and maintenance services from Ready Made Swimming Pool in Ranchi, Jharkhand.'
     );
 @endphp
 @section('title', $serviceSeoTitle)

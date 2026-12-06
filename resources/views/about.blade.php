@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'About Gaurav International | Pool Experts in Ranchi')
-@section('meta_description', 'Meet Gaurav International, swimming pool and water treatment specialists in Ranchi, Jharkhand, serving homes, hotels and projects across Bihar.')
+@section('title', 'About Ready Made Swimming Pool | Pool Experts in Ranchi')
+@section('meta_description', 'Learn about Ready Made Swimming Pool, a Ranchi manufacturer and contractor building FRP, fiberglass and custom pools across Jharkhand and Bihar.')
 
 @section('content')
 
