@@ -13,12 +13,12 @@ class ServiceSeeder extends Seeder
         $services = [
             [
                 'title' => 'Jacuzzi And Other Related Work',
-                'description' => 'Gaurav International delivers professional Jacuzzi installation and related hydrotherapy system services designed for relaxation and therapeutic benefits.',
+                'description' => 'Ready Made Swimming Pool delivers professional Jacuzzi installation and related hydrotherapy system services designed for relaxation and therapeutic benefits.',
                 'image' => 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=600&auto=format&fit=crop'
             ],
             [
                 'title' => 'Sewage Treatment Plant (STP)',
-                'description' => 'Gaurav International delivers professional sewage treatment plant installation for effective wastewater management and environmental protection.',
+                'description' => 'Ready Made Swimming Pool delivers professional sewage treatment plant installation for effective wastewater management and environmental protection.',
                 'image' => 'https://images.unsplash.com/photo-1541888946425-d0fbb18f86f8?q=80&w=600&auto=format&fit=crop'
             ],
             [

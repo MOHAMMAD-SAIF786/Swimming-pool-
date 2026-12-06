@@ -382,7 +382,7 @@
                     {{ $about->title ?? 'Leading Swimming Pool & Water Treatment Manufacturers' }}
                 </h2>
                 <p class="text-gray-600 leading-relaxed mb-4">
-                    {{ $about->description_1 ?? 'Gaurav International is a trusted name in design, construction, and
+                    {{ $about->description_1 ?? 'Ready Made Swimming Pool is a trusted name in design, construction, and
                     maintenance of high-quality swimming pools, commercial water treatment plants, and luxury fountain
                     systems.' }}
                 </p>

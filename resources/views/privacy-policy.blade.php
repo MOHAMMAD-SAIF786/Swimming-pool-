@@ -10,8 +10,7 @@
             <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Your information</p>
             <h1 class="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Privacy Policy</h1>
             <p class="mt-4 max-w-2xl text-sm leading-7 text-blue-100 sm:text-base">
-                This policy describes how Gaurav International, providing swimming pool services as Ready Made
-                Swimming Pool in Ranchi, handles information you share with us.
+                This policy describes how Ready Made Swimming Pool handles information you share with us in Ranchi.
             </p>
             <p class="mt-5 text-xs text-blue-200">Last updated: 4 December 2026</p>
         </div>
@@ -118,7 +117,7 @@
                     sending sensitive documents unless we ask for them.
                 </p>
                 <div class="mt-4 rounded-xl border border-gray-100 bg-gray-50 p-5 text-sm">
-                    <p class="font-semibold text-[#0b2545]">Gaurav International</p>
+                    <p class="font-semibold text-[#0b2545]">Ready Made Swimming Pool</p>
                     <p>{{ $siteSettings['address'] ?? 'Argora Chowk, Ranchi, Jharkhand' }}</p>
                     @if(!empty($siteSettings['email']))
                         <p class="mt-2">
