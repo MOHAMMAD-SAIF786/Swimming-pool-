@@ -126,8 +126,8 @@
                                 class="font-medium text-blue-700 hover:text-blue-900">{{ $siteSettings['email'] }}</a>
                         </p>
                     @else
-                        <p class="mt-2">Email: <a href="mailto:info@gauravinternational.in"
-                                class="font-medium text-blue-700 hover:text-blue-900">info@gauravinternational.in</a></p>
+                        <p class="mt-2">Email: <a href="mailto:info@swimmingpool.com"
+                                class="font-medium text-blue-700 hover:text-blue-900">info@swimmingpool.com</a></p>
                     @endif
                     @if(!empty($siteSettings['phone']))
                         <p class="mt-1">

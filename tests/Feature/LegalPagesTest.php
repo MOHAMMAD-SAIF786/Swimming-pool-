@@ -23,7 +23,7 @@ class LegalPagesTest extends TestCase
             ->assertOk()
             ->assertSeeText('Privacy Policy')
             ->assertSeeText('WhatsApp')
-            ->assertSeeText('info@gauravinternational.in')
+            ->assertSeeText('info@swimmingpool.com')
             ->assertSee(route('terms.conditions'), false)
             ->assertSeeText('Official Admin Login')
             ->assertDontSeeText('Brochure');

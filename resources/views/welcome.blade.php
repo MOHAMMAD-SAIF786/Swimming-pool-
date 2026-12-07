@@ -2,7 +2,8 @@
 
 <!-- Meta tags for SEO -->
 @section('title', 'Swimming Pool Contractor in Ranchi | Ready Made Swimming Pool')
-@section('meta_description', 'Ready Made Swimming Pool builds FRP, fiberglass, above-ground, rooftop and custom inground pools, serving Ranchi, Jharkhand and Bihar.')
+@section('meta_description', 'Trusted Readymade & FRP Swimming Pool Contractor in Ranchi, Jharkhand & Bihar. Custom fiberglass, rooftop & inground pool installation, filtration & maintenance.')
+@section('og_title', 'Ready Made Swimming Pool')
 
 @section('head')
     @if(isset($banners) && $banners->isNotEmpty())

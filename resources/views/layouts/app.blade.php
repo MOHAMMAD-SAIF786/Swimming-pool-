@@ -4,11 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('favicon-48x48.png') }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     @php
         $seoBaseUrl = rtrim((string) config('app.url'), '/');
-        $seoTitle = trim($__env->yieldContent('title', $siteSettings['meta_title'] ?? 'Ready Made Swimming Pool | Pool Contractor in Ranchi'));
-        $seoDescription = trim($__env->yieldContent('meta_description', 'Ready Made Swimming Pool builds FRP, fiberglass, rooftop, above-ground and custom inground pools in Ranchi, Jharkhand and Bihar.'));
+        $seoTitle = trim($__env->yieldContent('title', 'Swimming Pool Contractor in Ranchi | Ready Made Swimming Pool'));
+        $seoOgTitle = trim($__env->yieldContent('og_title', $seoTitle));
+        $seoDescription = html_entity_decode(
+            trim($__env->yieldContent('meta_description', 'Ready Made Swimming Pool builds FRP, fiberglass, rooftop, above-ground and custom inground pools in Ranchi, Jharkhand and Bihar.')),
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+        );
         $seoCanonical = $seoBaseUrl . '/' . ltrim(request()->path(), '/');
         $seoPageNumber = request()->query('page');
         if (is_numeric($seoPageNumber) && (int) $seoPageNumber > 1) {
@@ -22,7 +29,7 @@
         $seoSchema = array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'HomeAndConstructionBusiness',
-            'name' => !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Ready Made Swimming Pool',
+            'name' => 'Ready Made Swimming Pool',
             'url' => $seoBaseUrl . '/',
             'image' => $seoBaseUrl . '/images/ready-made-swimming-pool-logo.png',
             'telephone' => $siteSettings['phone'] ?? null,
@@ -43,7 +50,8 @@
     <meta name="description" content="{{ $seoDescription }}">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ $seoCanonical }}">
-    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:title" content="{{ $seoOgTitle }}">
+    <meta property="og:site_name" content="Ready Made Swimming Pool">
     <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:url" content="{{ $seoCanonical }}">
     <meta property="og:image" content="{{ $seoImage }}">
@@ -69,7 +77,7 @@
 </head>
 
 @php
-    $siteTitle = !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Ready Made Swimming Pool';
+    $siteTitle = 'Ready Made Swimming Pool';
     $headerLogo = !empty($siteSettings['logo'])
         ? \App\Support\Media::url($siteSettings['logo'])
         : asset('images/ready-made-swimming-pool-logo.png');
@@ -313,7 +321,7 @@
     </main>
 
     @php
-    $siteTitle = !empty($siteSettings['site_name']) ? $siteSettings['site_name'] : 'Ready Made Swimming Pool';
+    $siteTitle = 'Ready Made Swimming Pool';
     $footerLogo = !empty($siteSettings['logo'])
     ? \App\Support\Media::url($siteSettings['logo'])
     : asset('images/ready-made-swimming-pool-logo.png');
@@ -448,7 +456,7 @@
                         </li>
                         <li class="flex items-center gap-2">
                             <i class="fa-solid fa-envelope text-sky-400"></i>
-                            <span>{{ $siteSettings['email'] ?? 'info@gauravinternational.in' }}</span>
+                            <span>{{ $siteSettings['email'] ?? 'info@swimmingpool.com' }}</span>
                         </li>
                     </ul>
                 </div>
